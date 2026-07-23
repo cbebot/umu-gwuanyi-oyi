@@ -8,12 +8,22 @@
     "typecheck": "tsc -b --pretty",
     "test": "pnpm -r --if-present test",
     "db:reset": "supabase db reset",
-    "gen:types": "supabase gen types typescript --local > src/types/database.ts"
+    "gen:types": "supabase gen types typescript --local > src/types/database.ts",
+    "test:integration": "vitest run --config tests/vitest.config.ts",
+    "validate": "tsx scripts/validate.ts",
+    "build:seed": "tsx scripts/build-seed.ts",
+    "verify:lineage": "tsx scripts/verify-lineage.ts"
   },
   "devDependencies": {
+    "@types/pg": "^8.11.0",
     "eslint": "^9.15.0",
+    "pg": "^8.13.0",
     "prettier": "^3.4.0",
+    "tsx": "^4.19.0",
     "typescript": "^5.7.0",
-    "typescript-eslint": "^8.15.0"
+    "typescript-eslint": "^8.15.0",
+    "uuid": "^11.0.0",
+    "vitest": "^2.1.0",
+    "zod": "^3.24.0"
   }
 }
