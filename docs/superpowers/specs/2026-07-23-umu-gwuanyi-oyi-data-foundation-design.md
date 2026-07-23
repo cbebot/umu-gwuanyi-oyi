@@ -104,7 +104,7 @@ All member-data tables have RLS **enabled and default-deny** from creation (brie
 | `marriage_type` | `traditional`, `church`, `court`, `unknown` | Default `unknown`. |
 | `union_status` | `active`, `ended`, `widowed`, `unknown` | |
 | `parentage_type` | `biological`, `adopted`, `fostered` | Default `biological`. |
-| `member_role` | `child`, `member`, `family_head`, `elder`, `admin` | `elder` carries admin powers per brief §6 ("elder/admin"). Used by the account stub for RLS testing now; real accounts in Phase 4. |
+| `member_role` | `child`, `member`, `family_head`, `elder`, `admin`, `developer` | `elder` carries admin powers per brief §6 ("elder/admin"). **`developer`** is the platform superadmin/steward — highest trust, sees everything, can resolve anything, and is itself fully audited (§8.1). Used by the account stub for RLS testing now; real accounts in Phase 4. |
 
 ### 4.2 Tables
 
@@ -222,13 +222,24 @@ Pure functions over the `relationship_path` payload. No database or network acce
 - `current_member()` → the `member` row for `auth.uid()` (null for anon).
 - `is_verified()` → boolean.
 - `is_elder()` → role in (`elder`, `admin`).
+- `is_developer()` → role = `developer` (the platform superadmin — the top of the trust ladder).
 
 **Policies (Phase 1 coarse tiers; the compound restricted-knowledge mechanism is Phase 5):**
 - `person`: anonymous may `SELECT` only rows that are safe public ancestors — `is_founder = true` OR (`life_status = 'late'` AND `generation_number ≤ public_ancestor_depth`) — and only non-private columns via a view (no contact detail). Verified members may read all persons. Elders may read all + write.
 - `union`, `house`, `parent_child`: verified members read; anonymous none; elders full.
-- `member`, `audit_log`: elders read; members read own row only; anonymous none. `audit_log` is insert-only for the trigger; no update/delete for anyone.
+- `member`, `audit_log`: elders read; members read own row only; anonymous none. `audit_log` is insert-only for the trigger; no update/delete for anyone (not even the developer — the log is immutable).
+- **Developer override:** `is_developer()` grants full read/write across every member-data table (a `USING (is_developer())` clause on each policy set). This is the superadmin boundary, seated now so nothing has to be retrofitted later.
 
-**Testing the boundary now (brief §10.3):** RLS tests set `request.jwt.claims` to a seeded member id (anon, verified, elder) and assert that a **non-eligible role receives zero rows from the database**, not merely a hidden UI. This is the most important security test in the phase.
+**Testing the boundary now (brief §10.3):** RLS tests set `request.jwt.claims` to a seeded member id (anon, verified, elder, **developer**) and assert that a **non-eligible role receives zero rows from the database**, not merely a hidden UI, and that the developer role sees all while its writes land in `audit_log`. This is the most important security test in the phase.
+
+### 8.1 The developer (platform superadmin) tier
+
+The owner requires a **developer portal**: a surface for the developer/steward to see everything, resolve anything, and carry the platform-sensitive operations that must not sit with the elders or ordinary admins. The **portal UI is a dedicated late phase** (§13) — but its foundation is laid here so the trust boundary is correct from the start:
+
+- **Two authority axes, kept separate.** *Cultural* authority (who is verified, what content is restricted, lineage adjudication) belongs to the **elders**. *Platform* authority (security, data integrity, recovery, configuration, backups, key-escrow administration) belongs to the **developer**. The developer can override the cultural axis in a genuine emergency, but that is the exception, not the workflow.
+- **God-mode is audited mode.** Every developer read/write of sensitive data and every override is written to the append-only `audit_log`, which even the developer cannot alter. The most powerful account is the most observable.
+- **Developer-only operations (scoped in the portal's own phase):** final-resort dispute resolution, account merges/splits, hard record repair, classification overrides, key-escrow / quorum-recovery administration (§11 of the brief), platform configuration, backup/restore and full data export, and audited break-glass support impersonation.
+- **Phase 1 delivers only the foundation:** the `developer` role, `is_developer()`, the override policies, and full audit coverage — no portal UI, no god-mode actions yet.
 
 ---
 
@@ -330,15 +341,17 @@ Nothing in this phase is "done" without green tests.
 | 4 Identity | Phone OTP, claim/disambiguate/knowledge-challenge/2-approver vouching | `member` table, RLS boundary, disambiguation-ready schema, audit log |
 | 5 Groups & restricted | Umunna/Umuada/wives/youth/age-grades, compound eligibility, encryption, quorum recovery | Default-deny RLS + helper functions to extend |
 | 6–9 | Traditions/voice, meetings/treasury, maps, dashboards, notifications | Clean, normalised core to build on |
+| Final: Developer portal | Superadmin/steward surface — full visibility, resolve-anything, and platform-sensitive operations above elders/admins (final-resort disputes, record repair, classification overrides, key-escrow & recovery administration, config, backup/restore/export, audited support impersonation). Highest-trust surface; built after the elder/admin dashboard. Gets its own brainstorm → spec → plan when its phase arrives. | `developer` role, `is_developer()`, override policies, and immutable audit-log coverage (all in Phase 1, §8.1) |
 
 ---
 
-## 14. Open questions for owner review
+## 14. Resolved decisions (owner review, 2026-07-23)
 
-1. **Generation framing.** Default: store absolute depth from Areji Amoke, and display "Nth generation of Umu Oyi" (counted from Ugwuanyi Oyi) because that is the community's own numbering and the pride line. Confirm, or prefer counting from Areji Amoke everywhere?
-2. **Wives in Phase 1.** Default: capture each wife as `wife_display_name` + `wife_maiden_family` (+ optional person row), with full wife person records and Inyom (wives') membership arriving in Phase 5. Acceptable for the foundation?
-3. **Fidelity over tidiness.** Default: seed the record exactly as written — the unnamed twins, the LATE entries, and the "three wives / four named" contradiction — each surfaced as a gap for the elders, never silently corrected. Confirm this is the right stance for your family's record.
-4. **Data privacy of the source file.** Default: the raw `docs/source/` history is git-ignored (never committed), while the *derived* seed (the same facts, in the repo) is how the lineage travels with the project. Comfortable with that split?
+1. **Generation framing — Umu Oyi numbering.** Store absolute depth from Areji Amoke internally; **display "Nth generation of Umu Oyi"** counted from Ugwuanyi Oyi, because that is the community's own numbering and how the pride line reads. The graph functions can still count generations from Areji, or any named ancestor, on demand.
+2. **Wives in Phase 1 — name + maiden family.** Capture each wife as `wife_display_name` + `wife_maiden_family` (+ optional person row). Full wife person records and the Inyom (wives') space arrive in Phase 5. This matches how the source document records wives.
+3. **Fidelity, with excellent stewardship tooling.** Seed the record **exactly as written** — the unnamed twins, the LATE entries, and the "three wives / four named" contradiction — each surfaced as a **flagged gap**, never silently corrected. The software never edits the family's history on its own. *Owner's emphasis:* the elders' and admins' experience of reviewing and perfecting the record must be genuinely excellent — something the community and their admin team will love. Phase 1 therefore carries clean, queryable gap flags and `notes` on the affected rows so that the gaps dashboard, dispute/adjudication, and elder tooling built in later phases (§13) have a first-class foundation to act on. Getting the *stewardship* experience right is treated as a headline goal, not a footnote.
+4. **Source privacy — git-ignore raw, keep derived seed.** The raw `docs/source/` history is never committed; the *derived* seed (the same facts, structured) is how the lineage travels with the project. Already configured in `.gitignore`.
+5. **Developer portal / superadmin tier (added 2026-07-23).** A top-of-trust `developer` role for the developer/steward, able to see everything and resolve anything, holding platform-sensitive operations that must not sit with the elders or ordinary admins. Cultural authority stays with the elders; platform authority sits with the developer; every developer action is written to the immutable audit log. **Phase 1 seats only the foundation** — the role, `is_developer()`, override policies, and audit coverage (§8.1). The **portal itself is the final phase** (§13), with its own brainstorm and spec when it arrives.
 
 ---
 
