@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Environment / secrets — never commit
+.env
+.env.local
+.env*.local
+*.key
+*.pem
+
+# Next.js / build output
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+
+# Supabase local stack
+supabase/.branches/
+supabase/.temp/
+
+# Private source material — the family history is private kindred data.
+# The DERIVED seed lives in the repo; the raw document never does.
+docs/source/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
