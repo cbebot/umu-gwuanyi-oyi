@@ -11,10 +11,9 @@
     "gen:types": "supabase gen types typescript --local > src/types/database.ts"
   },
   "devDependencies": {
-    "@typescript-eslint/eslint-plugin": "^8.15.0",
-    "@typescript-eslint/parser": "^8.15.0",
     "eslint": "^9.15.0",
     "prettier": "^3.4.0",
-    "typescript": "^5.7.0"
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.15.0"
   }
 }
