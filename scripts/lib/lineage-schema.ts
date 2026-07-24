@@ -23,6 +23,7 @@ export const UnionInput = z.object({
   wifeMaiden: z.string().optional(),
   wifeOrder: z.number().int().optional(),
   marriageType: z.enum(['traditional', 'church', 'court', 'unknown']).default('unknown'),
+  notes: z.string().optional(),
 });
 
 export const HouseInput = z.object({

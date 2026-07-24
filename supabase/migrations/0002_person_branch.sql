@@ -31,8 +31,17 @@ create table person (
   created_by uuid,                        -- FK to member added in 0004
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
+  -- A person must be identifiable, but the record contains entries that have
+  -- no given or lineage name yet — "TWINS (names not yet received)" is in the
+  -- 2015 document verbatim. Those are real children of the kindred and must be
+  -- storable; display_name carries the placeholder until the family supplies
+  -- the names. What this forbids is a wholly blank row.
   constraint person_has_a_name check (
-    coalesce(nullif(btrim(given_names),''), nullif(btrim(lineage_name),'')) is not null
+    coalesce(
+      nullif(btrim(given_names),''),
+      nullif(btrim(lineage_name),''),
+      nullif(btrim(display_name),'')
+    ) is not null
   )
 );
 create trigger person_set_updated_at before update on person

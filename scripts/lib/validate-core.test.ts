@@ -48,6 +48,26 @@ describe('validateLineage', () => {
     };
     expect(validateLineage(clash).errors.join()).toContain('duplicate person id');
   });
+  it('errors when a union identifies no wife at all', () => {
+    // The record has men recorded as married with the wife's name left blank.
+    // Those unions are real and must be kept — but with an explicit placeholder,
+    // so the gap is visible rather than silently null.
+    const bad: LineageData = {
+      persons: [{ id: 'm', given: 'M', sex: 'male', lifeStatus: 'unknown' }],
+      unions: [{ id: 'u', husband: 'm', marriageType: 'unknown' }],
+      houses: [],
+      children: [],
+    };
+    expect(validateLineage(bad).errors.join()).toContain('wife is not identified');
+
+    const ok: LineageData = {
+      ...bad,
+      unions: [
+        { id: 'u', husband: 'm', wifeDisplay: 'Name not yet received', marriageType: 'unknown' },
+      ],
+    };
+    expect(validateLineage(ok).errors).toEqual([]);
+  });
   it('errors on duplicate union and house ids', () => {
     const clash: LineageData = {
       persons: [{ id: 'm', given: 'M', sex: 'male', lifeStatus: 'unknown' }],

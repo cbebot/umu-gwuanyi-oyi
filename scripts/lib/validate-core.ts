@@ -22,6 +22,15 @@ export function validateLineage(d: LineageData): { errors: string[]; warnings: s
   for (const u of d.unions) {
     if (!persons.has(u.husband)) errors.push(`union ${u.id}: husband '${u.husband}' missing`);
     if (u.wife && !persons.has(u.wife)) errors.push(`union ${u.id}: wife '${u.wife}' missing`);
+    // Mirrors the union_wife_identified constraint in migration 0003. Caught
+    // here so a transcription gap surfaces at `pnpm validate`, not as an opaque
+    // constraint violation part-way through loading the seed.
+    if (!u.wife && !u.wifeDisplay?.trim()) {
+      errors.push(
+        `union ${u.id}: the wife is not identified — give wife or wifeDisplay ` +
+          `(use an explicit placeholder if the record leaves her name blank)`,
+      );
+    }
   }
   for (const h of d.houses)
     if (!unions.has(h.union)) errors.push(`house ${h.id}: union '${h.union}' missing`);

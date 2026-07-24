@@ -1,2 +1,13 @@
 import { defineConfig } from 'vitest/config';
-export default defineConfig({ test: { environment: 'node', include: ['tests/**/*.test.ts'], hookTimeout: 30000, testTimeout: 30000 } });
+
+// The integration suite: needs a real Supabase database via SUPABASE_DB_URL.
+// The PGlite schema suite has its own config and runs with no infrastructure.
+export default defineConfig({
+  test: {
+    environment: 'node',
+    include: ['tests/**/*.test.ts'],
+    exclude: ['tests/**/*.pglite.test.ts', '**/node_modules/**'],
+    hookTimeout: 30000,
+    testTimeout: 30000,
+  },
+});

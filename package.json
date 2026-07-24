@@ -3,12 +3,15 @@
   "private": true,
   "type": "module",
   "packageManager": "pnpm@9.15.5",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "lint": "eslint .",
     "typecheck": "pnpm -r --if-present typecheck && tsc --noEmit -p tsconfig.node.json",
-    "test": "pnpm -r --if-present test && pnpm test:scripts",
+    "test": "pnpm -r --if-present test && pnpm test:scripts && pnpm test:schema",
     "test:scripts": "vitest run --config scripts/vitest.config.ts",
+    "test:schema": "vitest run --config tests/vitest.pglite.config.ts",
     "db:reset": "supabase db reset",
     "migrate": "tsx scripts/migrate.ts",
     "psql": "tsx scripts/psql.ts",
@@ -19,8 +22,10 @@
     "verify:lineage": "tsx scripts/verify-lineage.ts"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.5.4",
     "@types/node": "^22.10.0",
     "@types/pg": "^8.11.0",
+    "@uoy/kinship": "workspace:*",
     "eslint": "^9.15.0",
     "pg": "^8.13.0",
     "prettier": "^3.4.0",

@@ -8,12 +8,18 @@ importers:
 
   .:
     devDependencies:
+      '@electric-sql/pglite':
+        specifier: ^0.5.4
+        version: 0.5.4
       '@types/node':
         specifier: ^22.10.0
         version: 22.20.1
       '@types/pg':
         specifier: ^8.11.0
         version: 8.20.0
+      '@uoy/kinship':
+        specifier: workspace:*
+        version: link:packages/kinship
       eslint:
         specifier: ^9.15.0
         version: 9.39.5
@@ -79,6 +85,9 @@ importers:
   packages/tokens: {}
 
 packages:
+
+  '@electric-sql/pglite@0.5.4':
+    resolution: {integrity: sha512-yYZUyyXrHU7tPlCjwZQJ6hIG9DscdCCn7Uk0mYKwC1FeHX286AbcmFveMiRBEak8e9iPupjsoVImN3yJZVed2g==}
 
   '@emnapi/runtime@1.11.2':
     resolution: {integrity: sha512-kyOl3X0DuTiT1h2ft8r2fYO8JYtU9a9Xis/zBSiGArNaagCOWx90N1k2wxp18czFDH+OgcWGb5ZP/XMt3dcyPA==}
@@ -1516,6 +1525,8 @@ packages:
     resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
 
 snapshots:
+
+  '@electric-sql/pglite@0.5.4': {}
 
   '@emnapi/runtime@1.11.2':
     dependencies:

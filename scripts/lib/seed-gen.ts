@@ -30,8 +30,8 @@ export function buildSeedSql(d: LineageData): string {
   }
   for (const u of d.unions)
     L.push(
-      `insert into marital_union(id,husband_id,wife_id,wife_display_name,wife_maiden_family,wife_order,marriage_type) values (` +
-        `${id(u.id)},${id(u.husband)},${u.wife ? id(u.wife) : 'null'},${q(u.wifeDisplay)},${q(u.wifeMaiden)},${qi(u.wifeOrder)},'${u.marriageType}') on conflict (id) do nothing;`,
+      `insert into marital_union(id,husband_id,wife_id,wife_display_name,wife_maiden_family,wife_order,marriage_type,notes) values (` +
+        `${id(u.id)},${id(u.husband)},${u.wife ? id(u.wife) : 'null'},${q(u.wifeDisplay)},${q(u.wifeMaiden)},${qi(u.wifeOrder)},'${u.marriageType}',${q(u.notes)}) on conflict (id) do nothing;`,
     );
   for (const h of d.houses)
     L.push(

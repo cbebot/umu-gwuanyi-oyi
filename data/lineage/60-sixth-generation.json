@@ -28,13 +28,13 @@
     { "id": "nnaemeka-x-amoge-oyelu", "husband": "nnaemeka-gabriel", "wifeDisplay": "Amoge Oyelu", "wifeMaiden": "Oyelu", "wifeOrder": 1, "marriageType": "unknown" },
     { "id": "luke-x-chirichi-ugwu", "husband": "luke-ugwuja-onah", "wifeDisplay": "Chirichi Ugwu", "wifeMaiden": "Ugwu", "wifeOrder": 1, "marriageType": "unknown" },
     { "id": "francis-x-ngozi-onah", "husband": "francis-ugwuja-onah", "wifeDisplay": "Ngozi Onah", "wifeMaiden": "Onah", "wifeOrder": 1, "marriageType": "unknown" },
-    { "id": "ifeanyi-batholomew-x-unnamed", "husband": "ifeanyi-batholomew", "wifeOrder": 1, "marriageType": "unknown" },
+    { "id": "ifeanyi-batholomew-x-unnamed", "husband": "ifeanyi-batholomew", "wifeDisplay": "Name not yet received", "wifeOrder": 1, "marriageType": "unknown", "notes": "The record states 'HE MARRIED ONE WIFE:' and leaves the name blank. The marriage is recorded because the source records it; the wife's name is a gap for the family to fill." },
     { "id": "ifeanyichukwu-x-marbel-osai", "husband": "ifeanyichukwu-clement", "wifeDisplay": "Marbel Osai", "wifeMaiden": "Osai", "wifeOrder": 1, "marriageType": "unknown" },
     { "id": "chukwudi-x-ezeaku-cynthia", "husband": "chukwudi-cosmas", "wifeDisplay": "Ezeaku Chidiebere Cynthia", "wifeMaiden": "Ezeaku", "wifeOrder": 1, "marriageType": "unknown" },
     { "id": "caminus-x-nkechi-enete", "husband": "caminus-ugwu-enete", "wifeDisplay": "Nkechi Enete", "wifeMaiden": "Enete", "wifeOrder": 1, "marriageType": "unknown" },
     { "id": "ikechukwu-livinus-x-vivian-asogwa", "husband": "ikechukwu-livinus", "wifeDisplay": "Vivian Asogwa", "wifeMaiden": "Asogwa", "wifeOrder": 1, "marriageType": "unknown" },
     { "id": "desmond-x-chika-ezugwu", "husband": "desmond-emmanuel", "wifeDisplay": "Chika Ezugwu", "wifeMaiden": "Ezugwu", "wifeOrder": 1, "marriageType": "unknown" },
-    { "id": "ebube-x-unnamed", "husband": "ebube-cosmas", "wifeOrder": 1, "marriageType": "unknown" },
+    { "id": "ebube-x-unnamed", "husband": "ebube-cosmas", "wifeDisplay": "Name not yet received", "wifeOrder": 1, "marriageType": "unknown", "notes": "The record states 'HE MARRIED ONE WIFE:' with the name blank, and lists a child heading numbered '1.' with no name. Both are gaps for the family to fill." },
     { "id": "ikechukwu-tobias-x-chinenye-udoyibo", "husband": "ikechukwu-tobias", "wifeDisplay": "Chinenye Udoyibo", "wifeMaiden": "Udoyibo", "wifeOrder": 1, "marriageType": "unknown" }
   ],
   "houses": [
