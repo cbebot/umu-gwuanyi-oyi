@@ -1,0 +1,95 @@
+/* Base layer. Every value here resolves to a token — no literals. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--surface-base);
+  color: var(--ink-primary);
+  font-family: var(--fontFamily-body);
+  font-size: var(--fontSize-body);
+  line-height: var(--lineHeight-normal);
+  /* Igbo names carry stacked diacritics; never let the browser synthesise or
+     clip them. */
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--fontFamily-display);
+  font-weight: var(--fontWeight-regular);
+  line-height: var(--lineHeight-tight);
+  letter-spacing: var(--letterSpacing-tight);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--ink-accent);
+  text-underline-offset: 0.2em;
+}
+
+/* One visible focus style everywhere. Keyboard users are not an afterthought,
+   and neither is the elder navigating with a stylus. */
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+  border-radius: var(--radius-sm);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Specimen page: the motion bars. Each travels for exactly its own duration
+   token, so the page demonstrates the scale rather than describing it. */
+.motion-track:hover .motion-bar,
+.motion-track:focus-within .motion-bar {
+  transform: translateX(455%);
+}
+.motion-bar {
+  transform: translateX(0);
+  transition-property: transform;
+  transition-timing-function: var(--easing-standard);
+}
+.motion-bar--fast {
+  transition-duration: var(--duration-fast);
+}
+.motion-bar--base {
+  transition-duration: var(--duration-base);
+}
+.motion-bar--slow {
+  transition-duration: var(--duration-slow);
+}
+.motion-bar--ceremonial {
+  transition-duration: var(--duration-ceremonial);
+  transition-timing-function: var(--easing-ceremonial);
+}
+
+/* Motion is slow and deliberate here; for anyone who asks for less, it stops. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

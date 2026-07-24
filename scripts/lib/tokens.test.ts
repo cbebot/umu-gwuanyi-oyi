@@ -60,6 +60,31 @@ describe('token system integrity', () => {
   });
 });
 
+describe('the specimen page agrees with the build', () => {
+  it('computes contrast identically to the app copy', async () => {
+    // apps/web keeps a small standalone copy so the app never depends on the
+    // build tooling. Two implementations of the same formula is exactly how
+    // they drift, so pin them together.
+    const app = await import('../../apps/web/app/design/contrast');
+    // Sampled from the resolved tokens rather than written as literals: real
+    // product colours make a better test, and the no-hex lint rule is right to
+    // refuse hex anywhere outside design/tokens.json.
+    const samples: Array<[string, string]> = THEMES.flatMap((theme) =>
+      (
+        [
+          ['ink-primary', 'surface-base'],
+          ['ink-accent', 'surface-raised'],
+          ['lineage-line', 'surface-sunken'],
+        ] as const
+      ).map(([fg, bg]) => [t.themes[theme][fg]!, t.themes[theme][bg]!] as [string, string]),
+    );
+    for (const [a, b] of samples) {
+      expect(app.contrastRatio(a, b)).toBeCloseTo(contrast(a, b), 10);
+      expect(app.luminance(a)).toBeCloseTo(luminance(a), 10);
+    }
+  });
+});
+
 /**
  * Every pairing the product actually puts on screen. Adding a component means
  * adding its pairing here — that is the point: contrast is proven, not assumed.
