@@ -5,7 +5,7 @@
   "engines": { "node": ">=24" },
   "scripts": {
     "lint": "eslint .",
-    "typecheck": "tsc -b --pretty",
+    "typecheck": "pnpm -r --if-present typecheck",
     "test": "pnpm -r --if-present test",
     "db:reset": "supabase db reset",
     "gen:types": "supabase gen types typescript --local > src/types/database.ts",
