@@ -36,6 +36,35 @@ describe('validateLineage', () => {
     };
     expect(validateLineage(dup).errors.join()).toContain('birth order');
   });
+  it('errors on a duplicate person id — two people must never share a slug', () => {
+    const clash: LineageData = {
+      persons: [
+        { id: 'sunday-ori', given: 'Sunday', sex: 'male', lifeStatus: 'unknown' },
+        { id: 'sunday-ori', given: 'Sunday', sex: 'male', lifeStatus: 'unknown' },
+      ],
+      unions: [],
+      houses: [],
+      children: [],
+    };
+    expect(validateLineage(clash).errors.join()).toContain('duplicate person id');
+  });
+  it('errors on duplicate union and house ids', () => {
+    const clash: LineageData = {
+      persons: [{ id: 'm', given: 'M', sex: 'male', lifeStatus: 'unknown' }],
+      unions: [
+        { id: 'u', husband: 'm', marriageType: 'unknown' },
+        { id: 'u', husband: 'm', marriageType: 'unknown' },
+      ],
+      houses: [
+        { id: 'h', union: 'u' },
+        { id: 'h', union: 'u' },
+      ],
+      children: [],
+    };
+    const e = validateLineage(clash).errors.join();
+    expect(e).toContain('duplicate union id');
+    expect(e).toContain('duplicate house id');
+  });
   it('warns (not errors) on duplicate display names — the two Ogechukwus', () => {
     const twins: LineageData = {
       persons: [

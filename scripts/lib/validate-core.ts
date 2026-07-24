@@ -3,9 +3,21 @@ import type { LineageData } from './lineage-schema';
 export function validateLineage(d: LineageData): { errors: string[]; warnings: string[] } {
   const errors: string[] = [];
   const warnings: string[] = [];
-  const persons = new Set(d.persons.map((p) => p.id));
-  const unions = new Set(d.unions.map((u) => u.id));
-  const houses = new Set(d.houses.map((h) => h.id));
+  // Collect ids first. A duplicate id is fatal: the Sets below would silently
+  // merge the two rows, the referential checks would all still pass, and the
+  // seed's `on conflict do nothing` would quietly drop a real person from the
+  // family record with no error anywhere.
+  const dupIds = (kind: string, ids: string[]) => {
+    const seen = new Set<string>();
+    for (const i of ids) {
+      if (seen.has(i)) errors.push(`duplicate ${kind} id: '${i}'`);
+      seen.add(i);
+    }
+    return seen;
+  };
+  const persons = dupIds('person', d.persons.map((p) => p.id));
+  const unions = dupIds('union', d.unions.map((u) => u.id));
+  const houses = dupIds('house', d.houses.map((h) => h.id));
 
   for (const u of d.unions) {
     if (!persons.has(u.husband)) errors.push(`union ${u.id}: husband '${u.husband}' missing`);
