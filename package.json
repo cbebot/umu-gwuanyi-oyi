@@ -10,6 +10,8 @@
     "test": "pnpm -r --if-present test && pnpm test:scripts",
     "test:scripts": "vitest run --config scripts/vitest.config.ts",
     "db:reset": "supabase db reset",
+    "migrate": "tsx scripts/migrate.ts",
+    "psql": "tsx scripts/psql.ts",
     "gen:types": "supabase gen types typescript --local > src/types/database.ts",
     "test:integration": "vitest run --config tests/vitest.config.ts",
     "validate": "tsx scripts/validate.ts",
