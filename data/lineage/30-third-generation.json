@@ -1,0 +1,96 @@
+{
+  "persons": [
+    { "id": "ugwoke-enete", "given": "Ugwoke", "lineage": "Enete Nwa Ezugwu Nwa Aroke", "sex": "male", "lifeStatus": "late", "dataSource": "2015 family history" },
+    { "id": "ochiabor-enete", "given": "Ochiabor", "lineage": "Enete Nwa Ezugwu Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "oyimaja-enete", "given": "Oyimaja", "lineage": "Enete Nwa Ezugwu Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "nugwu-enete", "given": "Nugwu", "lineage": "Enete Nwa Ezugwu Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+
+    { "id": "ugwuja-agbara", "given": "Ugwuja", "lineage": "Ugwu Negwu Nwa Ezugwu Nwa Aroke", "other": ["Ugwuja (Agbara)", "Ugwuja Ugwunegu"], "sex": "male", "lifeStatus": "late", "notes": "Recorded as 'UGWUJA (AGBARA)'. The only child recorded for Ugwu Negwu.", "dataSource": "2015 family history" },
+
+    { "id": "ugwokeja-ugwuja", "given": "Ugwokeja", "lineage": "Ugwuja Nwa Ezugwu Nwa Aroke", "other": ["Ugwoke Ugwuja"], "sex": "male", "lifeStatus": "late", "notes": "Listed as 'UGWOKEJA UGWUJA' among Ugwuja's children; his own family section is headed 'FAMILY OF UGWOKE UGWUJA NWA EZUGWU AROKE'.", "dataSource": "2015 family history" },
+    { "id": "nneze-ugwuja", "given": "Nneze", "lineage": "Ezugwu Nwa Ezugwu Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "notes": "Recorded as 'NNEZE EZUGWU NWA EZUGWU NWA AROKE' among the children of Ugwuja Nwa Ezugwu Aroke.", "dataSource": "2015 family history" },
+
+    { "id": "ugwu-egi-igbo", "given": "Ugwu", "lineage": "Egi-Igbo Nwa Ezugwu Nwa Aroke", "other": ["Ego-Igbo"], "sex": "male", "lifeStatus": "late", "notes": "Spelled 'EGO-IGBO' in his own family heading.", "dataSource": "2015 family history" },
+    { "id": "nugwu-egi-igbo", "given": "Nugwu", "lineage": "Egi-Igbo Nwa Ezugwu Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+
+    { "id": "sunday-ezugwuja-ori", "given": "Sunday", "lineage": "Ori Nwa Egwu", "sex": "unknown", "lifeStatus": "unknown", "notes": "Son of Ezugwuja Ori Nwa Egwu by Okike Ozioko. A second, different person of the same name is recorded as a child of Ugwoke Ori Nwa Egwu by Mary Ezema.", "dataSource": "2015 family history" },
+    { "id": "virginus-ezugwuja-ori", "given": "Virginus", "lineage": "Ori Nwa Egwu", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "ebuka-ezugwuja-ori", "given": "Ebuka", "lineage": "Ori Nwa Egwu", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "ukamaka-ezugwuja-ori", "given": "Ukamaka", "lineage": "Ori Nwa Egwu", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "chinyere-ezugwuja-ori", "given": "Chinyere", "lineage": "Ori Nwa Egwu", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "chinwe-ezugwuja-ori", "given": "Chinwe", "lineage": "Ori Nwa Egwu", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "chijioke-ezugwuja-ori", "given": "Chijioke", "lineage": "Ori Nwa Egwu", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+
+    { "id": "silvanus-ugwu-ori", "given": "Silvanus", "lineage": "Ori Nwa Egwu", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "onyeji-ugwu-ori", "given": "Onyeji", "lineage": "Ori Nwa Egwu", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "vincent-ugwu-ori", "given": "Vincent", "lineage": "Ori Nwa Egwu", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "maria-ugwu-ori", "given": "Maria", "lineage": "Ori Nwa Egwu", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "nwabugo-ugwu-ori", "given": "Nwabugo", "lineage": "Ori Nwa Egwu", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "ife-ugwu-ori", "given": "Ife", "lineage": "Ori Nwa Egwu", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+
+    { "id": "sunday-ugwoke-ori", "given": "Sunday", "lineage": "Ori Nwa Egwu", "sex": "unknown", "lifeStatus": "unknown", "notes": "Child of Ugwoke Ori Nwa Egwu by Mary Ezema. A second, different person of the same name is recorded as a child of Ezugwuja Ori Nwa Egwu by Okike Ozioko.", "dataSource": "2015 family history" },
+    { "id": "evelyn-ugwoke-ori", "given": "Evelyn", "lineage": "Ori Nwa Egwu", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "vitus-ugwoke-ori", "given": "Vitus", "lineage": "Ori Nwa Egwu", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "joy-ugwoke-ori", "given": "Joy", "lineage": "Ori Nwa Egwu", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "nonso-ugwoke-ori", "given": "Nonso", "lineage": "Ori Nwa Egwu", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "oforma-ugwoke-ori", "given": "Oforma", "lineage": "Ori Nwa Egwu", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "everestus-ugwoke-ori", "given": "Everestus", "lineage": "Ori Nwa Egwu", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "robbison-ugwoke-ori", "given": "Robbison", "lineage": "Ori Nwa Egwu", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "oruchukwu-ugwoke-ori", "given": "Oruchukwu", "lineage": "Ori Nwa Egwu", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" }
+  ],
+  "unions": [
+    { "id": "ezugwuja-ori-x-bridget", "husband": "ezugwuja-ori", "wifeDisplay": "Bridget Nwa Ngwu", "wifeMaiden": "Ngwu", "marriageType": "unknown" },
+    { "id": "ezugwuja-ori-x-agnes", "husband": "ezugwuja-ori", "wifeDisplay": "Agnes", "marriageType": "unknown" },
+    { "id": "ezugwuja-ori-x-okike", "husband": "ezugwuja-ori", "wifeDisplay": "Okike Ozioko", "wifeMaiden": "Ozioko", "marriageType": "unknown" },
+    { "id": "ugwu-ori-x-nkwo-asogwa", "husband": "ugwu-ori", "wifeDisplay": "Nkwo Asogwa Nwa Onah", "wifeMaiden": "Asogwa", "wifeOrder": 1, "marriageType": "unknown" },
+    { "id": "ugwoke-ori-x-mary-ezema", "husband": "ugwoke-ori", "wifeDisplay": "Mary Ezema", "wifeMaiden": "Ezema", "marriageType": "unknown" },
+    { "id": "ugwoke-ori-x-maria-ezugwu", "husband": "ugwoke-ori", "wifeDisplay": "Maria Ezugwu", "wifeMaiden": "Ezugwu", "marriageType": "unknown" }
+  ],
+  "houses": [
+    { "id": "ezugwuja-ori-house-bridget", "union": "ezugwuja-ori-x-bridget", "name": "Bridget Nwa Ngwu's children" },
+    { "id": "ezugwuja-ori-house-agnes", "union": "ezugwuja-ori-x-agnes", "name": "Children of Agnes" },
+    { "id": "ezugwuja-ori-house-okike", "union": "ezugwuja-ori-x-okike", "name": "Okike Ozioko's children" },
+    { "id": "ugwu-ori-house-nkwo", "union": "ugwu-ori-x-nkwo-asogwa", "name": "Children of Nkwo Asogwa Nwa Onah", "order": 1 },
+    { "id": "ugwoke-ori-house-mary", "union": "ugwoke-ori-x-mary-ezema", "name": "Mary Ezema's children" },
+    { "id": "ugwoke-ori-house-maria", "union": "ugwoke-ori-x-maria-ezugwu", "name": "Maria Ezugwu's family" }
+  ],
+  "children": [
+    { "child": "ugwoke-enete", "father": "enete-nwa-aroke", "birthOrder": 1, "birthOrderLabel": "FIRST SON" },
+    { "child": "ochiabor-enete", "father": "enete-nwa-aroke", "birthOrder": 2 },
+    { "child": "oyimaja-enete", "father": "enete-nwa-aroke", "birthOrder": 3 },
+    { "child": "nugwu-enete", "father": "enete-nwa-aroke", "birthOrder": 4 },
+
+    { "child": "ugwuja-agbara", "father": "ugwu-negwu", "birthOrder": 1, "birthOrderLabel": "FIRST SON" },
+
+    { "child": "ugwokeja-ugwuja", "father": "ugwuja-nwa-ezugwu", "birthOrder": 1, "birthOrderLabel": "FIRST SON" },
+    { "child": "nneze-ugwuja", "father": "ugwuja-nwa-ezugwu", "birthOrder": 2 },
+
+    { "child": "ugwu-egi-igbo", "father": "ugwoke-nwa-ezugwu", "birthOrder": 1, "birthOrderLabel": "FIRST SON" },
+    { "child": "nugwu-egi-igbo", "father": "ugwoke-nwa-ezugwu", "birthOrder": 2 },
+
+    { "child": "sunday-ezugwuja-ori", "father": "ezugwuja-ori", "house": "ezugwuja-ori-house-okike" },
+    { "child": "virginus-ezugwuja-ori", "father": "ezugwuja-ori", "house": "ezugwuja-ori-house-bridget" },
+    { "child": "ebuka-ezugwuja-ori", "father": "ezugwuja-ori", "house": "ezugwuja-ori-house-bridget" },
+    { "child": "ukamaka-ezugwuja-ori", "father": "ezugwuja-ori", "house": "ezugwuja-ori-house-bridget" },
+    { "child": "chinyere-ezugwuja-ori", "father": "ezugwuja-ori", "house": "ezugwuja-ori-house-bridget" },
+    { "child": "chinwe-ezugwuja-ori", "father": "ezugwuja-ori", "house": "ezugwuja-ori-house-agnes" },
+    { "child": "chijioke-ezugwuja-ori", "father": "ezugwuja-ori", "house": "ezugwuja-ori-house-agnes" },
+
+    { "child": "silvanus-ugwu-ori", "father": "ugwu-ori", "house": "ugwu-ori-house-nkwo", "birthOrder": 1 },
+    { "child": "onyeji-ugwu-ori", "father": "ugwu-ori", "house": "ugwu-ori-house-nkwo", "birthOrder": 2 },
+    { "child": "vincent-ugwu-ori", "father": "ugwu-ori", "house": "ugwu-ori-house-nkwo", "birthOrder": 3 },
+    { "child": "maria-ugwu-ori", "father": "ugwu-ori", "house": "ugwu-ori-house-nkwo", "birthOrder": 4 },
+    { "child": "nwabugo-ugwu-ori", "father": "ugwu-ori", "house": "ugwu-ori-house-nkwo", "birthOrder": 5 },
+    { "child": "ife-ugwu-ori", "father": "ugwu-ori", "house": "ugwu-ori-house-nkwo", "birthOrder": 6 },
+
+    { "child": "sunday-ugwoke-ori", "father": "ugwoke-ori", "house": "ugwoke-ori-house-mary" },
+    { "child": "evelyn-ugwoke-ori", "father": "ugwoke-ori", "house": "ugwoke-ori-house-mary" },
+    { "child": "vitus-ugwoke-ori", "father": "ugwoke-ori", "house": "ugwoke-ori-house-mary" },
+    { "child": "joy-ugwoke-ori", "father": "ugwoke-ori", "house": "ugwoke-ori-house-mary" },
+    { "child": "nonso-ugwoke-ori", "father": "ugwoke-ori", "house": "ugwoke-ori-house-mary" },
+    { "child": "oforma-ugwoke-ori", "father": "ugwoke-ori", "house": "ugwoke-ori-house-mary" },
+    { "child": "everestus-ugwoke-ori", "father": "ugwoke-ori", "house": "ugwoke-ori-house-maria" },
+    { "child": "robbison-ugwoke-ori", "father": "ugwoke-ori", "house": "ugwoke-ori-house-maria" },
+    { "child": "oruchukwu-ugwoke-ori", "father": "ugwoke-ori", "house": "ugwoke-ori-house-maria" }
+  ]
+}

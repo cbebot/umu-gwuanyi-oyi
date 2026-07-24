@@ -1,0 +1,74 @@
+{
+  "persons": [
+    { "id": "chiagozie-nnaemeka", "given": "Chiagozie", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "chinwekene-nnaemeka", "given": "Chinwekene", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+
+    { "id": "kosisochukwu-luke", "given": "Kosisochukwu", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "onyebuchi-luke", "given": "Onyebuchi", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "chibuzo-luke", "given": "Chibuzo", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "junior-luke", "given": "Junior", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "akachukwu-luke", "given": "Akachukwu", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+
+    { "id": "chijindu-francis", "given": "Chijindu", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "notes": "The only child recorded for Francis.", "dataSource": "2015 family history" },
+
+    { "id": "ada-ifeanyichukwu", "given": "Ada", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "notes": "The only child recorded for Ifeanyi (Ifeanyichukwu), son of Clement.", "dataSource": "2015 family history" },
+
+    { "id": "nwaeze-chukwudi", "given": "Nwaeze", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "ola-edo-chukwudi", "given": "Ola-Edo", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+
+    { "id": "ogechukwu-caminus-1", "given": "Ogechukwu", "lineage": "Enete Nwa Ezugwu Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "notes": "The record lists 'OGECHUKWU ENETE NWA EZUGWU NWA AROKE' twice in succession among Caminus's children. Both entries are preserved as two people rather than assumed to be a repetition; the elders should confirm whether two children share the name or the line was written twice.", "dataSource": "2015 family history" },
+    { "id": "ogechukwu-caminus-2", "given": "Ogechukwu", "lineage": "Enete Nwa Ezugwu Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "notes": "The second of two consecutive identical entries among Caminus's children. See the note on the first.", "dataSource": "2015 family history" },
+    { "id": "chisom-caminus", "given": "Chisom", "lineage": "Enete Nwa Ezugwu Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "ugochukwu-caminus", "given": "Ugochukwu", "lineage": "Nwa Ezugwu Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "notes": "Recorded as 'UGOCHUKWU NWA EZUGWU NWA AROKE' — the 'Enete' carried by his siblings is absent in the source.", "dataSource": "2015 family history" },
+
+    { "id": "onyinyechi-desmond", "given": "Onyinyechi", "lineage": "Ezugwu Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "chimuanya-desmond", "given": "Chimuanya", "lineage": "Ezugwu Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" }
+  ],
+  "unions": [
+    { "id": "nnaemeka-x-amoge-oyelu", "husband": "nnaemeka-gabriel", "wifeDisplay": "Amoge Oyelu", "wifeMaiden": "Oyelu", "wifeOrder": 1, "marriageType": "unknown" },
+    { "id": "luke-x-chirichi-ugwu", "husband": "luke-ugwuja-onah", "wifeDisplay": "Chirichi Ugwu", "wifeMaiden": "Ugwu", "wifeOrder": 1, "marriageType": "unknown" },
+    { "id": "francis-x-ngozi-onah", "husband": "francis-ugwuja-onah", "wifeDisplay": "Ngozi Onah", "wifeMaiden": "Onah", "wifeOrder": 1, "marriageType": "unknown" },
+    { "id": "ifeanyi-batholomew-x-unnamed", "husband": "ifeanyi-batholomew", "wifeOrder": 1, "marriageType": "unknown" },
+    { "id": "ifeanyichukwu-x-marbel-osai", "husband": "ifeanyichukwu-clement", "wifeDisplay": "Marbel Osai", "wifeMaiden": "Osai", "wifeOrder": 1, "marriageType": "unknown" },
+    { "id": "chukwudi-x-ezeaku-cynthia", "husband": "chukwudi-cosmas", "wifeDisplay": "Ezeaku Chidiebere Cynthia", "wifeMaiden": "Ezeaku", "wifeOrder": 1, "marriageType": "unknown" },
+    { "id": "caminus-x-nkechi-enete", "husband": "caminus-ugwu-enete", "wifeDisplay": "Nkechi Enete", "wifeMaiden": "Enete", "wifeOrder": 1, "marriageType": "unknown" },
+    { "id": "ikechukwu-livinus-x-vivian-asogwa", "husband": "ikechukwu-livinus", "wifeDisplay": "Vivian Asogwa", "wifeMaiden": "Asogwa", "wifeOrder": 1, "marriageType": "unknown" },
+    { "id": "desmond-x-chika-ezugwu", "husband": "desmond-emmanuel", "wifeDisplay": "Chika Ezugwu", "wifeMaiden": "Ezugwu", "wifeOrder": 1, "marriageType": "unknown" },
+    { "id": "ebube-x-unnamed", "husband": "ebube-cosmas", "wifeOrder": 1, "marriageType": "unknown" },
+    { "id": "ikechukwu-tobias-x-chinenye-udoyibo", "husband": "ikechukwu-tobias", "wifeDisplay": "Chinenye Udoyibo", "wifeMaiden": "Udoyibo", "wifeOrder": 1, "marriageType": "unknown" }
+  ],
+  "houses": [
+    { "id": "nnaemeka-house-amoge", "union": "nnaemeka-x-amoge-oyelu", "name": "Children of Amoge Oyelu", "order": 1 },
+    { "id": "luke-house-chirichi", "union": "luke-x-chirichi-ugwu", "name": "Children of Chirichi Ugwu", "order": 1 },
+    { "id": "francis-house-ngozi", "union": "francis-x-ngozi-onah", "name": "Children of Ngozi Onah", "order": 1 },
+    { "id": "ifeanyichukwu-house-marbel", "union": "ifeanyichukwu-x-marbel-osai", "name": "Children of Marbel Osai", "order": 1 },
+    { "id": "chukwudi-house-cynthia", "union": "chukwudi-x-ezeaku-cynthia", "name": "Children of Ezeaku Chidiebere Cynthia", "order": 1 },
+    { "id": "caminus-house-nkechi", "union": "caminus-x-nkechi-enete", "name": "Children of Nkechi Enete", "order": 1 },
+    { "id": "desmond-house-chika", "union": "desmond-x-chika-ezugwu", "name": "Children of Chika Ezugwu", "order": 1 }
+  ],
+  "children": [
+    { "child": "chiagozie-nnaemeka", "father": "nnaemeka-gabriel", "house": "nnaemeka-house-amoge", "birthOrder": 1 },
+    { "child": "chinwekene-nnaemeka", "father": "nnaemeka-gabriel", "house": "nnaemeka-house-amoge", "birthOrder": 2 },
+
+    { "child": "kosisochukwu-luke", "father": "luke-ugwuja-onah", "house": "luke-house-chirichi", "birthOrder": 1 },
+    { "child": "onyebuchi-luke", "father": "luke-ugwuja-onah", "house": "luke-house-chirichi", "birthOrder": 2 },
+    { "child": "chibuzo-luke", "father": "luke-ugwuja-onah", "house": "luke-house-chirichi", "birthOrder": 3 },
+    { "child": "junior-luke", "father": "luke-ugwuja-onah", "house": "luke-house-chirichi", "birthOrder": 4 },
+    { "child": "akachukwu-luke", "father": "luke-ugwuja-onah", "house": "luke-house-chirichi", "birthOrder": 5 },
+
+    { "child": "chijindu-francis", "father": "francis-ugwuja-onah", "house": "francis-house-ngozi", "birthOrder": 1 },
+
+    { "child": "ada-ifeanyichukwu", "father": "ifeanyichukwu-clement", "house": "ifeanyichukwu-house-marbel", "birthOrder": 1 },
+
+    { "child": "nwaeze-chukwudi", "father": "chukwudi-cosmas", "house": "chukwudi-house-cynthia", "birthOrder": 1 },
+    { "child": "ola-edo-chukwudi", "father": "chukwudi-cosmas", "house": "chukwudi-house-cynthia", "birthOrder": 2 },
+
+    { "child": "ogechukwu-caminus-1", "father": "caminus-ugwu-enete", "house": "caminus-house-nkechi", "birthOrder": 1 },
+    { "child": "ogechukwu-caminus-2", "father": "caminus-ugwu-enete", "house": "caminus-house-nkechi", "birthOrder": 2 },
+    { "child": "chisom-caminus", "father": "caminus-ugwu-enete", "house": "caminus-house-nkechi", "birthOrder": 3 },
+    { "child": "ugochukwu-caminus", "father": "caminus-ugwu-enete", "house": "caminus-house-nkechi", "birthOrder": 4 },
+
+    { "child": "onyinyechi-desmond", "father": "desmond-emmanuel", "house": "desmond-house-chika", "birthOrder": 1 },
+    { "child": "chimuanya-desmond", "father": "desmond-emmanuel", "house": "desmond-house-chika", "birthOrder": 2 }
+  ]
+}

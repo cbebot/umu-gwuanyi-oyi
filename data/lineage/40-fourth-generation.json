@@ -1,0 +1,219 @@
+{
+  "persons": [
+    { "id": "gabriel-ugwu-onah", "given": "Gabriel", "lineage": "Nwa Onah Nwa Aroke", "other": ["Egwu"], "sex": "male", "lifeStatus": "unknown", "notes": "Recorded as 'Gabriel (EGWU) NWA ONAH nwa AROKE'.", "dataSource": "2015 family history" },
+    { "id": "lazarus-ugwu-onah", "given": "Lazarus", "lineage": "Onah Nwa Aroke", "sex": "male", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "agnes-ugwu-onah", "given": "Agnes", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "notes": "Listed under Nneze Echegi's children, numbered '3.' — the same number given to Maria immediately after.", "dataSource": "2015 family history" },
+    { "id": "maria-ugwu-onah", "given": "Maria", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "notes": "Listed under Nneze Echegi's children, numbered '3.' — repeating the number given to Agnes immediately before. The numbering in the source is followed as written and no rank is assigned.", "dataSource": "2015 family history" },
+    { "id": "okike-ugwu-onah", "given": "Okike", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "magret-ugwu-onah", "given": "Magret", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "lolo-ugwu-onah", "given": "Lolo", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+
+    { "id": "ugwuja-ezugwu-onah", "given": "Ugwuja", "lineage": "Onah Nwa Aroke", "sex": "male", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "batholomew-ezugwu-onah", "given": "Batholomew", "lineage": "Onah Nwa Aroke", "other": ["Bartholomew"], "sex": "male", "lifeStatus": "unknown", "titles": [{ "title": "Chief" }], "dataSource": "2015 family history" },
+    { "id": "nneze-ezugwu-onah", "given": "Nneze", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "obetta-ezugwu-onah", "given": "Obetta", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+
+    { "id": "clement-odo", "given": "Clement Chukwuma", "lineage": "Onah Nwa Aroke", "sex": "male", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "aldophus-odo", "given": "Aldophus", "lineage": "Onah Nwa Aroke", "other": ["Adolphus"], "sex": "male", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "beneth-odo", "given": "Beneth", "lineage": "Onah Nwa Aroke", "sex": "male", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "paul-odo", "given": "Paul", "lineage": "Onah Nwa Aroke", "sex": "male", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "justina-odo", "given": "Justina", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+
+    { "id": "ambrose-uroko", "given": "Ambrose", "lineage": "Onah Nwa Aroke", "sex": "male", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "samuel-uroko", "given": "Samuel", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "regina-uroko", "given": "Regina", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+
+    { "id": "cosmas-ani", "given": "Cosmas", "lineage": "Onah Nwa Aroke", "sex": "male", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "nwabueze-ani", "given": "Nwabueze", "lineage": "Onah Nwa Aroke", "other": ["Samson"], "sex": "male", "lifeStatus": "unknown", "notes": "Recorded as 'NWABUEZE (SAMSON)' and later as 'SAMSON NWABUEZE'.", "dataSource": "2015 family history" },
+    { "id": "nwakaego-ani", "given": "Nwakaego", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "ngozi-ani", "given": "Ngozi", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "chinaedu-ani", "given": "Chinaedu", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+
+    { "id": "kevin-ezugwuja", "given": "Kevin", "lineage": "Onah Nwa Aroke", "other": ["Kelvin"], "sex": "male", "lifeStatus": "unknown", "notes": "Listed as 'KEVIN' among Nkwo Onah's children and as 'KELVIN' in his own family heading.", "dataSource": "2015 family history" },
+    { "id": "ezikiel-ezugwuja", "given": "Ezikiel", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "ukamaka-ezugwuja", "given": "Ukamaka", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "chukwuma-ezugwuja", "given": "Chukwuma", "lineage": "Onah Nwa Aroke", "other": ["Chukwuma Fabian"], "sex": "male", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "nnamdi-ezugwuja", "given": "Nnamdi", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "stellar-ezugwuja", "given": "Stellar", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "geogina-ezugwuja", "given": "Geogina", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "chinyere-ezugwuja", "given": "Chinyere", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "francisca-ezugwuja", "given": "Francisca", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "edith-ebere-ezugwuja", "given": "Edith Ebere", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "ugochukwu-ezugwuja", "given": "Ugochukwu", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+
+    { "id": "osita-james", "given": "Osita Desmond", "lineage": "Onah Nwa Aroke", "sex": "male", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "romanus-james", "given": "Romanus", "lineage": "Onah Nwa Aroke", "sex": "male", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "levi-james", "given": "Levi Anezi", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "uchenna-james", "given": "Uchenna", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "ekene-james", "given": "Ekene", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "evelyn-james", "given": "Evelyn", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "augustina-james", "given": "Augustina", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "chioma-james", "given": "Chioma", "lineage": "Onah Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+
+    { "id": "ugwu-enete", "given": "Ugwu", "lineage": "Enete Nwa Aroke", "sex": "male", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "thomas-ugwoke-enete", "given": "Thomas", "lineage": "Enete Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "nugwu-ugwoke-enete", "given": "Nugwu", "lineage": "Enete Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "chukwudi-ugwoke-enete", "given": "Chukwudi", "lineage": "Enete Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "celestina-ugwoke-enete", "given": "Celestina", "lineage": "Enete Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "lucy-ugwoke-enete", "given": "Lucy", "lineage": "Enete Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "sunday-ugwoke-enete", "given": "Sunday", "lineage": "Enete Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "virginus-ugwoke-enete", "given": "Virginus", "lineage": "Enete Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "ukamaka-ugwoke-enete", "given": "Ukamaka", "lineage": "Nwa Enete Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+
+    { "id": "linus-ugwuja", "given": "Linus", "lineage": "Ezugwu Nwa Aroke", "sex": "male", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "livinus-ugwuja", "given": "Livinus", "lineage": "Ezugwu Nwa Aroke", "sex": "male", "lifeStatus": "unknown", "titles": [{ "title": "Chief" }], "dataSource": "2015 family history" },
+    { "id": "maurice-ugwuja", "given": "Maurice", "lineage": "Ezugwu Nwa Aroke", "sex": "male", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "simeon-ugwuja", "given": "Simeon", "lineage": "Ezugwu Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "chikata-hillary-ugwuja", "given": "Chikata Hillary", "lineage": "Ezugwu Nwa Aroke", "other": ["Hillary Chikata"], "sex": "male", "lifeStatus": "unknown", "notes": "Recorded as 'CHIKATA HILLARY EZUGWU NWA NWA AROKE' — 'NWA' appears twice in the source.", "dataSource": "2015 family history" },
+    { "id": "ozoemene-ugwuja", "given": "Ozoemene", "lineage": "Ezugwu Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+
+    { "id": "emmanuel-ugwokeja", "given": "Emmanuel", "lineage": "Ezugwu Nwa Aroke", "sex": "male", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "albert-ugwokeja", "given": "Albert", "lineage": "Ezugwu Nwa Aroke", "sex": "male", "lifeStatus": "unknown", "titles": [{ "title": "Chief" }], "dataSource": "2015 family history" },
+    { "id": "silas-ugwokeja", "given": "Silas", "lineage": "Ezugwu Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+
+    { "id": "tobias-egi-igbo", "given": "Tobias", "lineage": "Ezugwu Nwa Aroke", "sex": "male", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "theresa-egi-igbo", "given": "Theresa", "lineage": "Ezugwu Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "robinson-egi-igbo", "given": "Robinson", "lineage": "Ezugwu Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "thomas-egi-igbo", "given": "Thomas", "lineage": "Ezugwu Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" },
+    { "id": "meletus-egi-igbo", "given": "Meletus", "lineage": "Ezugwu Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "dataSource": "2015 family history" }
+  ],
+  "unions": [
+    { "id": "ugwu-onah-x-nneze-echegi", "husband": "ugwu-onah", "wifeDisplay": "Nneze Echegi", "wifeMaiden": "Echegi", "wifeOrder": 1, "marriageType": "traditional" },
+    { "id": "ugwu-onah-x-nwa-irogu", "husband": "ugwu-onah", "wifeDisplay": "Nwa-Irogu", "wifeOrder": 2, "marriageType": "traditional" },
+    { "id": "ugwu-onah-x-mama-lolo", "husband": "ugwu-onah", "wifeDisplay": "Mama Lolo Onah", "wifeOrder": 3, "marriageType": "traditional" },
+    { "id": "ugwu-onah-x-nwa-osai", "husband": "ugwu-onah", "wifeDisplay": "Nwa Osai", "wifeMaiden": "Osai", "wifeOrder": 4, "marriageType": "traditional" },
+    { "id": "ugwu-enete-x-theresa-asogwa", "husband": "ugwu-enete", "wifeDisplay": "Theresa Asogwa", "wifeMaiden": "Asogwa", "wifeOrder": 1, "marriageType": "traditional" },
+    { "id": "ugwu-enete-x-monica-ugwoke", "husband": "ugwu-enete", "wifeDisplay": "Monica Ugwoke", "wifeMaiden": "Ugwoke", "wifeOrder": 2, "marriageType": "traditional" },
+
+    { "id": "odo-x-idenyi-omeke", "husband": "odo-onah", "wifeDisplay": "Idenyi Omeke", "wifeMaiden": "Omeke", "wifeOrder": 1, "marriageType": "traditional" },
+    { "id": "odo-x-nkwo-ezema", "husband": "odo-onah", "wifeDisplay": "Nkwo Ezema", "wifeMaiden": "Ezema", "wifeOrder": 2, "marriageType": "traditional" },
+
+    { "id": "uroko-x-okike-attama", "husband": "uroko-onah", "wifeDisplay": "Okike Attama", "wifeMaiden": "Attama", "wifeOrder": 1, "marriageType": "traditional" },
+
+    { "id": "ani-x-oyimaja-ozioko", "husband": "ani-onah", "wifeDisplay": "Oyimaja (Josephine) Ozioko", "wifeMaiden": "Ozioko", "wifeOrder": 1, "marriageType": "traditional" },
+    { "id": "ani-x-christiana-amoke", "husband": "ani-onah", "wifeDisplay": "Christiana Amoke", "wifeMaiden": "Amoke", "wifeOrder": 2, "marriageType": "traditional" },
+
+    { "id": "ezugwuja-onah-x-nkwo-onah", "husband": "ezugwuja-onah", "wifeDisplay": "Nkwo Onah", "wifeMaiden": "Onah", "wifeOrder": 1, "marriageType": "traditional" },
+    { "id": "ezugwuja-onah-x-theresa-asogwa", "husband": "ezugwuja-onah", "wifeDisplay": "Theresa Asogwa", "wifeMaiden": "Asogwa", "wifeOrder": 2, "marriageType": "traditional" },
+
+    { "id": "james-x-monica-ngwoke", "husband": "james-onah", "wifeDisplay": "Monica Ngwoke", "wifeMaiden": "Ngwoke", "wifeOrder": 1, "marriageType": "traditional" },
+
+    { "id": "ugwoke-enete-x-okike-ezugwu", "husband": "ugwoke-enete", "wifeDisplay": "Okike Ezugwu", "wifeMaiden": "Ezugwu", "wifeOrder": 1, "marriageType": "traditional" },
+    { "id": "ugwoke-enete-x-monica-ugwoke", "husband": "ugwoke-enete", "wifeDisplay": "Monica Ugwoke", "wifeMaiden": "Ugwoke", "wifeOrder": 2, "marriageType": "traditional" },
+    { "id": "ugwoke-enete-x-oyima-ugwu-ogbu", "husband": "ugwoke-enete", "wifeDisplay": "Oyima Ugwu Ogbu Nwa Odobo", "wifeMaiden": "Ugwu Ogbu", "wifeOrder": 3, "marriageType": "traditional" },
+
+    { "id": "ugwuja-agbara-x-oyima-ezugwu", "husband": "ugwuja-agbara", "wifeDisplay": "Oyima Ezugwu", "wifeMaiden": "Ezugwu", "wifeOrder": 1, "marriageType": "traditional" },
+    { "id": "ugwuja-agbara-x-oreshu-ngwoke", "husband": "ugwuja-agbara", "wifeDisplay": "Oreshu Ngwoke Nwa Igah", "wifeMaiden": "Ngwoke", "wifeOrder": 2, "marriageType": "traditional" },
+
+    { "id": "ugwokeja-x-nugwuja-ezugwu", "husband": "ugwokeja-ugwuja", "wifeDisplay": "Nugwuja Ezugwu", "wifeMaiden": "Ezugwu", "wifeOrder": 1, "marriageType": "traditional" },
+
+    { "id": "ugwu-egi-igbo-x-ebonyi-ezea", "husband": "ugwu-egi-igbo", "wifeDisplay": "Ebonyi Ezea", "wifeMaiden": "Ezea", "wifeOrder": 1, "marriageType": "traditional" }
+  ],
+  "houses": [
+    { "id": "ugwu-onah-house-nneze", "union": "ugwu-onah-x-nneze-echegi", "name": "Children of Nneze Echegi", "order": 1 },
+    { "id": "ugwu-onah-house-irogu", "union": "ugwu-onah-x-nwa-irogu", "name": "Children of Nwa-Irogu", "order": 2 },
+    { "id": "ugwu-onah-house-lolo", "union": "ugwu-onah-x-mama-lolo", "name": "Mama Lolo's children", "order": 3 },
+
+    { "id": "odo-house-idenyi", "union": "odo-x-idenyi-omeke", "name": "Children of Idenyi Omeke", "order": 1 },
+    { "id": "odo-house-nkwo", "union": "odo-x-nkwo-ezema", "name": "Children of Nkwo Ezema", "order": 2 },
+
+    { "id": "uroko-house-okike", "union": "uroko-x-okike-attama", "name": "Children of Okike Attama", "order": 1 },
+
+    { "id": "ani-house-oyimaja", "union": "ani-x-oyimaja-ozioko", "name": "Children of Oyimaja (Josephine) Ozioko", "order": 1 },
+    { "id": "ani-house-christiana", "union": "ani-x-christiana-amoke", "name": "Children of Christiana Amoke", "order": 2 },
+
+    { "id": "ezugwuja-onah-house-nkwo", "union": "ezugwuja-onah-x-nkwo-onah", "name": "Children of Nkwo Onah", "order": 1 },
+    { "id": "ezugwuja-onah-house-theresa", "union": "ezugwuja-onah-x-theresa-asogwa", "name": "Children of Theresa Asogwa", "order": 2 },
+
+    { "id": "james-house-monica", "union": "james-x-monica-ngwoke", "name": "Children of Monica Ngwoke", "order": 1 },
+
+    { "id": "ugwoke-enete-house-okike", "union": "ugwoke-enete-x-okike-ezugwu", "name": "Children of Okike Ezugwu", "order": 1 },
+    { "id": "ugwoke-enete-house-monica", "union": "ugwoke-enete-x-monica-ugwoke", "name": "Children of Monica Ugwoke", "order": 2 },
+    { "id": "ugwoke-enete-house-oyima", "union": "ugwoke-enete-x-oyima-ugwu-ogbu", "name": "Children of Oyima Ugwu Ogbu Nwa Odobo", "order": 3 },
+
+    { "id": "ugwuja-agbara-house-oyima", "union": "ugwuja-agbara-x-oyima-ezugwu", "name": "Children of Oyima Ezugwu", "order": 1 },
+    { "id": "ugwuja-agbara-house-oreshu", "union": "ugwuja-agbara-x-oreshu-ngwoke", "name": "Children of Oreshu Ngwoke", "order": 2 },
+
+    { "id": "ugwokeja-house-nugwuja", "union": "ugwokeja-x-nugwuja-ezugwu", "name": "Children of Nugwuja Ezugwu", "order": 1 },
+
+    { "id": "ugwu-egi-igbo-house-ebonyi", "union": "ugwu-egi-igbo-x-ebonyi-ezea", "name": "Children of Ebonyi Ezea", "order": 1 }
+  ],
+  "children": [
+    { "child": "gabriel-ugwu-onah", "father": "ugwu-onah", "house": "ugwu-onah-house-nneze", "birthOrder": 1, "birthOrderLabel": "FIRST SON" },
+    { "child": "lazarus-ugwu-onah", "father": "ugwu-onah", "house": "ugwu-onah-house-nneze", "birthOrder": 2, "birthOrderLabel": "SECOND SON" },
+    { "child": "agnes-ugwu-onah", "father": "ugwu-onah", "house": "ugwu-onah-house-nneze" },
+    { "child": "maria-ugwu-onah", "father": "ugwu-onah", "house": "ugwu-onah-house-nneze" },
+    { "child": "okike-ugwu-onah", "father": "ugwu-onah", "house": "ugwu-onah-house-irogu" },
+    { "child": "magret-ugwu-onah", "father": "ugwu-onah", "house": "ugwu-onah-house-irogu" },
+    { "child": "lolo-ugwu-onah", "father": "ugwu-onah", "house": "ugwu-onah-house-lolo" },
+
+    { "child": "ugwuja-ezugwu-onah", "father": "ezugwu-onah", "birthOrder": 1, "birthOrderLabel": "FIRST SON" },
+    { "child": "batholomew-ezugwu-onah", "father": "ezugwu-onah", "birthOrder": 2, "birthOrderLabel": "SECOND SON" },
+    { "child": "nneze-ezugwu-onah", "father": "ezugwu-onah", "birthOrder": 3 },
+    { "child": "obetta-ezugwu-onah", "father": "ezugwu-onah", "birthOrder": 4 },
+
+    { "child": "clement-odo", "father": "odo-onah", "house": "odo-house-idenyi", "birthOrder": 1, "birthOrderLabel": "FIRST SON" },
+    { "child": "aldophus-odo", "father": "odo-onah", "house": "odo-house-nkwo", "birthOrder": 2, "birthOrderLabel": "SECOND SON" },
+    { "child": "beneth-odo", "father": "odo-onah", "house": "odo-house-nkwo", "birthOrder": 3, "birthOrderLabel": "THIRD SON" },
+    { "child": "paul-odo", "father": "odo-onah", "house": "odo-house-nkwo", "birthOrder": 4, "birthOrderLabel": "FOURTH SON" },
+    { "child": "justina-odo", "father": "odo-onah", "house": "odo-house-nkwo" },
+
+    { "child": "ambrose-uroko", "father": "uroko-onah", "house": "uroko-house-okike", "birthOrder": 1, "birthOrderLabel": "FIRST SON" },
+    { "child": "samuel-uroko", "father": "uroko-onah", "house": "uroko-house-okike", "birthOrder": 2 },
+    { "child": "regina-uroko", "father": "uroko-onah", "house": "uroko-house-okike", "birthOrder": 3 },
+
+    { "child": "cosmas-ani", "father": "ani-onah", "house": "ani-house-oyimaja", "birthOrder": 1, "birthOrderLabel": "FIRST SON" },
+    { "child": "nwabueze-ani", "father": "ani-onah", "house": "ani-house-oyimaja", "birthOrder": 2, "birthOrderLabel": "SECOND SON" },
+    { "child": "nwakaego-ani", "father": "ani-onah", "house": "ani-house-oyimaja" },
+    { "child": "ngozi-ani", "father": "ani-onah", "house": "ani-house-christiana" },
+    { "child": "chinaedu-ani", "father": "ani-onah", "house": "ani-house-christiana" },
+
+    { "child": "kevin-ezugwuja", "father": "ezugwuja-onah", "house": "ezugwuja-onah-house-nkwo", "birthOrder": 1, "birthOrderLabel": "FIRST SON" },
+    { "child": "ezikiel-ezugwuja", "father": "ezugwuja-onah", "house": "ezugwuja-onah-house-nkwo" },
+    { "child": "ukamaka-ezugwuja", "father": "ezugwuja-onah", "house": "ezugwuja-onah-house-nkwo" },
+    { "child": "chukwuma-ezugwuja", "father": "ezugwuja-onah", "house": "ezugwuja-onah-house-theresa", "birthOrder": 3, "birthOrderLabel": "THIRD SON" },
+    { "child": "nnamdi-ezugwuja", "father": "ezugwuja-onah", "house": "ezugwuja-onah-house-theresa" },
+    { "child": "stellar-ezugwuja", "father": "ezugwuja-onah", "house": "ezugwuja-onah-house-theresa" },
+    { "child": "geogina-ezugwuja", "father": "ezugwuja-onah", "house": "ezugwuja-onah-house-theresa" },
+    { "child": "chinyere-ezugwuja", "father": "ezugwuja-onah", "house": "ezugwuja-onah-house-theresa" },
+    { "child": "francisca-ezugwuja", "father": "ezugwuja-onah", "house": "ezugwuja-onah-house-theresa" },
+    { "child": "edith-ebere-ezugwuja", "father": "ezugwuja-onah", "house": "ezugwuja-onah-house-theresa" },
+    { "child": "ugochukwu-ezugwuja", "father": "ezugwuja-onah", "house": "ezugwuja-onah-house-theresa" },
+
+    { "child": "osita-james", "father": "james-onah", "house": "james-house-monica", "birthOrder": 1, "birthOrderLabel": "FIRST SON" },
+    { "child": "romanus-james", "father": "james-onah", "house": "james-house-monica", "birthOrder": 2, "birthOrderLabel": "SECOND SON" },
+    { "child": "levi-james", "father": "james-onah", "house": "james-house-monica", "birthOrder": 3 },
+    { "child": "uchenna-james", "father": "james-onah", "house": "james-house-monica", "birthOrder": 4 },
+    { "child": "ekene-james", "father": "james-onah", "house": "james-house-monica", "birthOrder": 5 },
+    { "child": "evelyn-james", "father": "james-onah", "house": "james-house-monica", "birthOrder": 6 },
+    { "child": "augustina-james", "father": "james-onah", "house": "james-house-monica", "birthOrder": 7 },
+    { "child": "chioma-james", "father": "james-onah", "house": "james-house-monica", "birthOrder": 8 },
+
+    { "child": "ugwu-enete", "father": "ugwoke-enete", "house": "ugwoke-enete-house-oyima" },
+    { "child": "thomas-ugwoke-enete", "father": "ugwoke-enete", "house": "ugwoke-enete-house-oyima" },
+    { "child": "nugwu-ugwoke-enete", "father": "ugwoke-enete", "house": "ugwoke-enete-house-oyima" },
+    { "child": "chukwudi-ugwoke-enete", "father": "ugwoke-enete", "house": "ugwoke-enete-house-okike" },
+    { "child": "celestina-ugwoke-enete", "father": "ugwoke-enete", "house": "ugwoke-enete-house-okike" },
+    { "child": "lucy-ugwoke-enete", "father": "ugwoke-enete", "house": "ugwoke-enete-house-monica" },
+    { "child": "sunday-ugwoke-enete", "father": "ugwoke-enete", "house": "ugwoke-enete-house-monica" },
+    { "child": "virginus-ugwoke-enete", "father": "ugwoke-enete", "house": "ugwoke-enete-house-monica" },
+    { "child": "ukamaka-ugwoke-enete", "father": "ugwoke-enete", "house": "ugwoke-enete-house-monica" },
+
+    { "child": "linus-ugwuja", "father": "ugwuja-agbara", "house": "ugwuja-agbara-house-oyima", "birthOrder": 1, "birthOrderLabel": "FIRST SON" },
+    { "child": "livinus-ugwuja", "father": "ugwuja-agbara", "house": "ugwuja-agbara-house-oyima", "birthOrder": 2, "birthOrderLabel": "SECOND SON" },
+    { "child": "maurice-ugwuja", "father": "ugwuja-agbara", "house": "ugwuja-agbara-house-oyima", "birthOrder": 3, "birthOrderLabel": "THIRD SON" },
+    { "child": "simeon-ugwuja", "father": "ugwuja-agbara", "house": "ugwuja-agbara-house-oreshu" },
+    { "child": "chikata-hillary-ugwuja", "father": "ugwuja-agbara", "house": "ugwuja-agbara-house-oreshu", "birthOrder": 4, "birthOrderLabel": "FOURTH SON" },
+    { "child": "ozoemene-ugwuja", "father": "ugwuja-agbara", "house": "ugwuja-agbara-house-oreshu" },
+
+    { "child": "emmanuel-ugwokeja", "father": "ugwokeja-ugwuja", "house": "ugwokeja-house-nugwuja", "birthOrder": 1, "birthOrderLabel": "FIRST SON" },
+    { "child": "albert-ugwokeja", "father": "ugwokeja-ugwuja", "house": "ugwokeja-house-nugwuja", "birthOrder": 2, "birthOrderLabel": "SECOND SON" },
+    { "child": "silas-ugwokeja", "father": "ugwokeja-ugwuja", "house": "ugwokeja-house-nugwuja", "birthOrder": 3 },
+
+    { "child": "tobias-egi-igbo", "father": "ugwu-egi-igbo", "house": "ugwu-egi-igbo-house-ebonyi", "birthOrder": 1, "birthOrderLabel": "FIRST SON" },
+    { "child": "theresa-egi-igbo", "father": "ugwu-egi-igbo", "house": "ugwu-egi-igbo-house-ebonyi", "birthOrder": 2 },
+    { "child": "robinson-egi-igbo", "father": "ugwu-egi-igbo", "house": "ugwu-egi-igbo-house-ebonyi", "birthOrder": 3 },
+    { "child": "thomas-egi-igbo", "father": "ugwu-egi-igbo", "house": "ugwu-egi-igbo-house-ebonyi", "birthOrder": 4 },
+    { "child": "meletus-egi-igbo", "father": "ugwu-egi-igbo", "house": "ugwu-egi-igbo-house-ebonyi", "birthOrder": 5 }
+  ]
+}
