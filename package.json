@@ -20,6 +20,7 @@
     "test:integration": "vitest run --config tests/vitest.config.ts",
     "validate": "tsx scripts/validate.ts",
     "build:seed": "tsx scripts/build-seed.ts",
+    "build:tokens": "tsx scripts/build-tokens.ts",
     "verify:lineage": "tsx scripts/verify-lineage.ts"
   },
   "devDependencies": {

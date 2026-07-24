@@ -20,8 +20,11 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
 
-      # The seed is generated. Rebuild it and fail if the committed copy is
-      # stale, so supabase/seed.sql can never drift from data/lineage/.
+      # Both generated artefacts must match their sources, so neither the seed
+      # nor the design tokens can drift from what they are generated from.
+      - name: Design tokens are current
+        run: pnpm build:tokens --check
+
       - name: Seed is current
         run: |
           pnpm build:seed
