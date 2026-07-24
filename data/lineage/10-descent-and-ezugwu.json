@@ -1,0 +1,39 @@
+{
+  "persons": [
+    { "id": "areji-amoke", "given": "Areji", "lineage": "Amoke", "sex": "male", "lifeStatus": "late", "isFounder": true, "notes": "Founder of Amama village.", "dataSource": "2015 family history" },
+    { "id": "onazi", "given": "Onazi", "other": ["Onazi Ishinyi"], "sex": "male", "lifeStatus": "late", "notes": "Son of Areji Amoke; recorded as 'the great Onazi Ishinyi'.", "dataSource": "2015 family history" },
+    { "id": "onye-ukwunna", "given": "Onye-ukwunna", "other": ["Onyekwunna"], "sex": "male", "lifeStatus": "late", "notes": "Son of Onazi. Recorded as 'Onyekwunna' in the opening paragraph and 'Onye-ukwunna' thereafter.", "dataSource": "2015 family history" },
+    { "id": "ugwuanyi-oyi", "given": "Ugwuanyi", "lineage": "Oyi", "sex": "male", "lifeStatus": "late", "notes": "Son of Onye-ukwunna. Head of Umugwuanyi Oyi — 'that is why we are called umu oyi ukwunna'.", "dataSource": "2015 family history" },
+    { "id": "ezugwu-nwa-aroke", "given": "Ezugwu", "lineage": "Nwa Aroke", "sex": "male", "lifeStatus": "late", "dataSource": "2015 family history" },
+    { "id": "ori-nwa-egwu", "given": "Ori", "lineage": "Nwa Egwu", "sex": "male", "lifeStatus": "late", "dataSource": "2015 family history" },
+    { "id": "onah-nwa-aroke", "given": "Onah", "lineage": "Nwa Ezugwu Nwa Aroke", "sex": "male", "lifeStatus": "late", "dataSource": "2015 family history" },
+    { "id": "enete-nwa-aroke", "given": "Enete", "lineage": "Nwa Ezugwu Nwa Aroke", "sex": "male", "lifeStatus": "late", "dataSource": "2015 family history" },
+    { "id": "ugwu-negwu", "given": "Ugwu Negwu", "lineage": "Nwa Ezugwu Nwa Aroke", "sex": "male", "lifeStatus": "late", "dataSource": "2015 family history" },
+    { "id": "ugwuja-nwa-ezugwu", "given": "Ugwuja", "lineage": "Nwa Ezugwu Nwa Aroke", "sex": "male", "lifeStatus": "late", "dataSource": "2015 family history" },
+    { "id": "ugwoke-nwa-ezugwu", "given": "Ugwoke", "lineage": "Nwa Ezugwu Nwa Aroke", "sex": "male", "lifeStatus": "late", "dataSource": "2015 family history" },
+
+    { "id": "ezugwuja-ori", "given": "Ezugwuja", "lineage": "Ori Nwa Egwu", "other": ["Ezugwu Ori Nwa Egwu"], "sex": "male", "lifeStatus": "late", "notes": "Listed as 'Ezugwuja Ori Nwa Egwu' among Ori's children; his own family section is headed 'FAMILY OF EZUGWU ORI NWA EGWU'.", "dataSource": "2015 family history" },
+    { "id": "ugwu-ori", "given": "Ugwu", "lineage": "Ori Nwa Egwu", "sex": "male", "lifeStatus": "late", "dataSource": "2015 family history" },
+    { "id": "ugwoke-ori", "given": "Ugwoke", "lineage": "Ori Nwa Egwu", "other": ["Uwoke Ori"], "sex": "male", "lifeStatus": "late", "dataSource": "2015 family history" }
+  ],
+  "unions": [],
+  "houses": [],
+  "children": [
+    { "child": "onazi", "father": "areji-amoke", "birthOrder": 2, "birthOrderLabel": "SECOND SON" },
+    { "child": "onye-ukwunna", "father": "onazi", "birthOrder": 2, "birthOrderLabel": "SECOND SON" },
+    { "child": "ugwuanyi-oyi", "father": "onye-ukwunna", "birthOrder": 1, "birthOrderLabel": "FIRST SON" },
+
+    { "child": "ezugwu-nwa-aroke", "father": "ugwuanyi-oyi", "birthOrder": 1, "birthOrderLabel": "FIRST SON" },
+    { "child": "ori-nwa-egwu", "father": "ugwuanyi-oyi", "birthOrder": 2, "birthOrderLabel": "SECOND SON" },
+
+    { "child": "onah-nwa-aroke", "father": "ezugwu-nwa-aroke", "birthOrder": 1, "birthOrderLabel": "FIRST SON" },
+    { "child": "enete-nwa-aroke", "father": "ezugwu-nwa-aroke", "birthOrder": 2, "birthOrderLabel": "SECOND SON" },
+    { "child": "ugwu-negwu", "father": "ezugwu-nwa-aroke", "birthOrder": 3, "birthOrderLabel": "THIRD SON" },
+    { "child": "ugwuja-nwa-ezugwu", "father": "ezugwu-nwa-aroke", "birthOrder": 4, "birthOrderLabel": "FOURTH SON" },
+    { "child": "ugwoke-nwa-ezugwu", "father": "ezugwu-nwa-aroke", "birthOrder": 5, "birthOrderLabel": "FIFTH SON" },
+
+    { "child": "ezugwuja-ori", "father": "ori-nwa-egwu", "birthOrder": 1, "birthOrderLabel": "FIRST SON" },
+    { "child": "ugwu-ori", "father": "ori-nwa-egwu", "birthOrder": 2, "birthOrderLabel": "SECOND SON" },
+    { "child": "ugwoke-ori", "father": "ori-nwa-egwu", "birthOrder": 3, "birthOrderLabel": "THIRD SON" }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "unions": [
+    { "id": "onah-x-lolo-duhu", "husband": "onah-nwa-aroke", "wifeDisplay": "Lolo Duhu Ezema", "wifeMaiden": "Ezema", "wifeOrder": 1, "marriageType": "traditional" },
+    { "id": "onah-x-oyimaja", "husband": "onah-nwa-aroke", "wifeDisplay": "Oyimaja Ogidi Asogwa", "wifeMaiden": "Asogwa", "wifeOrder": 2, "marriageType": "traditional" }
+  ],
+  "houses": [
+    { "id": "onah-house-lolo", "union": "onah-x-lolo-duhu", "name": "Children of Lolo Duhu", "order": 1 },
+    { "id": "onah-house-oyimaja", "union": "onah-x-oyimaja", "name": "Children of Oyimaja Ogidi Asogwa", "order": 2 }
+  ],
+  "persons": [
+    { "id": "ugwu-onah", "given": "Ugwu", "lineage": "Onah Nwa Ezugwu Nwa Aroke", "sex": "male", "lifeStatus": "late", "dataSource": "2015 family history" },
+    { "id": "ezugwu-onah", "given": "Ezugwu", "lineage": "Onah Nwa Ezugwu Nwa Aroke", "sex": "male", "lifeStatus": "late", "dataSource": "2015 family history" },
+    { "id": "uroko-onah", "given": "Uroko", "lineage": "Onah Nwa Ezugwu Nwa Aroke", "sex": "male", "lifeStatus": "late", "notes": "Listed third among Lolo Duhu's children but recorded as the FOURTH SON of Onah in his own family heading; the ranking in the headings is followed here.", "dataSource": "2015 family history" },
+    { "id": "odo-onah", "given": "Odo", "lineage": "Nwa Onah Nwa Ezugwu Nwa Aroke", "other": ["Odoh"], "sex": "male", "lifeStatus": "late", "notes": "Listed fourth among Lolo Duhu's children but recorded as the THIRD SON of Onah in his own family heading; the ranking in the headings is followed here. Spelled 'Odoh' in later headings.", "dataSource": "2015 family history" },
+    { "id": "nkwo-onah", "given": "Nkwo", "lineage": "Onah Nwa Ezugwu Nwa Aroke", "other": ["Nkwokan"], "sex": "unknown", "lifeStatus": "unknown", "notes": "Recorded as 'NKWO (NKWOKAN)' among Lolo Duhu's children. No birth-order rank and no family section appears for him in the record.", "dataSource": "2015 family history" },
+    { "id": "ani-onah", "given": "Ani", "lineage": "Nwa Onah Nwa Ezugwu Nwa Aroke", "sex": "male", "lifeStatus": "late", "titles": [{ "title": "Ishiwu", "note": "Ishiwu Amama" }], "dataSource": "2015 family history" },
+    { "id": "ezugwuja-onah", "given": "Ezugwuja", "lineage": "Onah Nwa Ezugwu Nwa Aroke", "sex": "male", "lifeStatus": "late", "dataSource": "2015 family history" },
+    { "id": "nkwooja-onah", "given": "Nkwooja", "lineage": "Onah Nwa Ezugwu Nwa Aroke", "other": ["Nkw0oja"], "sex": "unknown", "lifeStatus": "unknown", "notes": "Recorded as 'NKW0OJA ONAH NWA EZUGWU NWA ARO' (with a zero for the letter O, and the lineage name cut short) among Oyimaja's children. No birth-order rank and no family section appears for him in the record.", "dataSource": "2015 family history" },
+    { "id": "tikili-onah", "given": "Tikili", "lineage": "Onah Nwa Ezugwu Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "notes": "Recorded among Oyimaja's children. No birth-order rank and no family section appears for him in the record.", "dataSource": "2015 family history" },
+    { "id": "james-onah", "given": "James", "lineage": "Onah Nwa Ezugwu Nwa Aroke", "sex": "male", "lifeStatus": "late", "notes": "Recorded as the only surviving son of Onah at the time of the 2015 project.", "dataSource": "2015 family history" }
+  ],
+  "children": [
+    { "child": "ugwu-onah", "father": "onah-nwa-aroke", "house": "onah-house-lolo", "birthOrder": 1, "birthOrderLabel": "FIRST SON" },
+    { "child": "ezugwu-onah", "father": "onah-nwa-aroke", "house": "onah-house-lolo", "birthOrder": 2, "birthOrderLabel": "SECOND SON" },
+    { "child": "odo-onah", "father": "onah-nwa-aroke", "house": "onah-house-lolo", "birthOrder": 3, "birthOrderLabel": "THIRD SON" },
+    { "child": "uroko-onah", "father": "onah-nwa-aroke", "house": "onah-house-lolo", "birthOrder": 4, "birthOrderLabel": "FOURTH SON" },
+    { "child": "ani-onah", "father": "onah-nwa-aroke", "house": "onah-house-lolo", "birthOrder": 5, "birthOrderLabel": "FIFTH SON" },
+    { "child": "nkwo-onah", "father": "onah-nwa-aroke", "house": "onah-house-lolo" },
+
+    { "child": "ezugwuja-onah", "father": "onah-nwa-aroke", "house": "onah-house-oyimaja", "birthOrder": 6, "birthOrderLabel": "SIXTH SON" },
+    { "child": "james-onah", "father": "onah-nwa-aroke", "house": "onah-house-oyimaja", "birthOrder": 7, "birthOrderLabel": "SEVENTH SON" },
+    { "child": "nkwooja-onah", "father": "onah-nwa-aroke", "house": "onah-house-oyimaja" },
+    { "child": "tikili-onah", "father": "onah-nwa-aroke", "house": "onah-house-oyimaja" }
+  ]
+}

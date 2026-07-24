@@ -1,0 +1,32 @@
+{
+  "persons": [
+    { "id": "ezeokegbe", "given": "Ezeokegbe", "sex": "male", "lifeStatus": "late", "notes": "Son of Areji Amoke. Brother of Onazi. Recorded in the organogram of Amama village; his line is outside Umu Gwuanyi Oyi.", "dataSource": "2015 family history" },
+    { "id": "ukwumma", "given": "Ukwumma", "other": ["Ukwuma"], "sex": "male", "lifeStatus": "late", "notes": "Son of Ezeokegbe. Head of Umukwumma. Recorded as 'Ukwuma' in the opening paragraph and 'Ukwumma' in the next.", "dataSource": "2015 family history" },
+    { "id": "ugwuanyi-ezeokegbe", "given": "Ugwuanyi", "lineage": "Nwa Ezeokegbe", "sex": "male", "lifeStatus": "late", "notes": "Son of Ezeokegbe. Head of Umugwuanyi. Distinct from Ugwuanyi Oyi, son of Onye-ukwunna.", "dataSource": "2015 family history" },
+    { "id": "ubogbu", "given": "Ubogbu", "other": ["Ugbogbu"], "sex": "male", "lifeStatus": "late", "notes": "Son of Onazi. Recorded as 'Ubogbu' then 'Ugbogbu' in the source.", "dataSource": "2015 family history" },
+    { "id": "ezugwu-ukwumma", "given": "Ezugwu", "lineage": "Nwa Ukwumma", "sex": "male", "lifeStatus": "late", "notes": "Son of Ukwumma. Head of Umuezugwu. Distinct from Ezugwu Nwa Aroke.", "dataSource": "2015 family history" },
+    { "id": "ugwuegbe", "given": "Ugwuegbe", "sex": "male", "lifeStatus": "late", "notes": "Son of Ugwuanyi Nwa Ezeokegbe. Head of Umugwuegbe.", "dataSource": "2015 family history" },
+    { "id": "ozaku", "given": "Ozaku", "sex": "male", "lifeStatus": "late", "notes": "Son of Ugwuanyi Nwa Ezeokegbe.", "dataSource": "2015 family history" },
+    { "id": "egwu-nwa-udele", "given": "Egwu", "lineage": "Nwa Udele", "sex": "male", "lifeStatus": "late", "notes": "Recorded as 'Egwu nwa udeles Lineage', descended from Ubogbu.", "dataSource": "2015 family history" },
+    { "id": "ngwoke-oyi", "given": "Ngwoke", "lineage": "Oyi", "sex": "male", "lifeStatus": "late", "notes": "Son of Onye-ukwunna. Brother of Ugwuanyi Oyi.", "dataSource": "2015 family history" },
+    { "id": "arua-ngwoke-oyi", "given": "Arua", "lineage": "Ngwoke Oyi", "sex": "male", "lifeStatus": "late", "dataSource": "2015 family history" },
+    { "id": "egwu-ngwoke-oyi", "given": "Egwu", "lineage": "Ngwoke Oyi", "sex": "male", "lifeStatus": "late", "dataSource": "2015 family history" },
+    { "id": "ugwu-ngwoke-oyi", "given": "Ugwu", "lineage": "Ngwoke Oyi", "sex": "male", "lifeStatus": "late", "dataSource": "2015 family history" }
+  ],
+  "unions": [],
+  "houses": [],
+  "children": [
+    { "child": "ezeokegbe", "father": "areji-amoke", "birthOrder": 1, "birthOrderLabel": "FIRST SON" },
+    { "child": "ukwumma", "father": "ezeokegbe", "birthOrder": 1, "birthOrderLabel": "FIRST SON" },
+    { "child": "ugwuanyi-ezeokegbe", "father": "ezeokegbe", "birthOrder": 2, "birthOrderLabel": "SECOND SON" },
+    { "child": "ubogbu", "father": "onazi", "birthOrder": 1, "birthOrderLabel": "FIRST SON" },
+    { "child": "ezugwu-ukwumma", "father": "ukwumma", "birthOrder": 1, "birthOrderLabel": "FIRST SON" },
+    { "child": "ugwuegbe", "father": "ugwuanyi-ezeokegbe", "birthOrder": 1, "birthOrderLabel": "FIRST SON" },
+    { "child": "ozaku", "father": "ugwuanyi-ezeokegbe", "birthOrder": 2, "birthOrderLabel": "SECOND SON" },
+    { "child": "egwu-nwa-udele", "father": "ubogbu", "birthOrder": 1, "birthOrderLabel": "FIRST SON" },
+    { "child": "ngwoke-oyi", "father": "onye-ukwunna", "birthOrder": 2, "birthOrderLabel": "SECOND SON" },
+    { "child": "arua-ngwoke-oyi", "father": "ngwoke-oyi", "birthOrder": 1, "birthOrderLabel": "FIRST SON" },
+    { "child": "egwu-ngwoke-oyi", "father": "ngwoke-oyi", "birthOrder": 2, "birthOrderLabel": "SECOND SON" },
+    { "child": "ugwu-ngwoke-oyi", "father": "ngwoke-oyi", "birthOrder": 3, "birthOrderLabel": "THIRD SON" }
+  ]
+}

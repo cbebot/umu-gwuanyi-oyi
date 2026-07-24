@@ -1,6 +1,7 @@
 {
   "name": "umu-gwuanyi-oyi",
   "private": true,
+  "type": "module",
   "packageManager": "pnpm@9.15.5",
   "engines": { "node": ">=24" },
   "scripts": {
