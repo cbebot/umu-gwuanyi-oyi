@@ -6,6 +6,22 @@ export default tseslint.config(
   js.configs.recommended,
   // TS recommended rules (parser + plugin wired automatically for .ts/.tsx)
   ...tseslint.configs.recommended,
+  // Plain-JS files in this repo are Node scripts and config. Declare the Node
+  // globals they legitimately use, rather than switching off no-undef and
+  // losing the check on genuine typos.
+  {
+    files: ['**/*.mjs', '**/*.cjs', '**/*.js'],
+    languageOptions: {
+      globals: {
+        console: 'readonly',
+        process: 'readonly',
+        Buffer: 'readonly',
+        URL: 'readonly',
+        __dirname: 'readonly',
+        __filename: 'readonly',
+      },
+    },
+  },
   // Project-wide design-system invariant: no hard-coded hex colour literals
   {
     files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.jsx', '**/*.mjs', '**/*.cjs'],

@@ -7,6 +7,7 @@
     "node": ">=24"
   },
   "scripts": {
+    "setup": "node scripts/setup.mjs",
     "lint": "eslint .",
     "typecheck": "pnpm -r --if-present typecheck && tsc --noEmit -p tsconfig.node.json",
     "test": "pnpm -r --if-present test && pnpm test:scripts && pnpm test:schema",

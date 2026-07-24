@@ -1,0 +1,52 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  # Everything that needs no infrastructure. The schema and the 264-person seed
+  # are verified inside PGlite, so this job proves the data foundation in
+  # seconds with no Docker and no cloud.
+  verify:
+    name: Lint, typecheck, tests, schema
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 9 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: pnpm }
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+
+      # The seed is generated. Rebuild it and fail if the committed copy is
+      # stale, so supabase/seed.sql can never drift from data/lineage/.
+      - name: Seed is current
+        run: |
+          pnpm build:seed
+          git diff --exit-code --stat supabase/seed.sql
+
+      - run: pnpm validate
+      - run: pnpm test
+
+  # The authoritative RLS proof: auth.uid() and the anon/authenticated roles are
+  # Supabase's own, so they need a real Supabase database.
+  integration:
+    name: RLS, graph and diacritics against Supabase
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 9 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: pnpm }
+      - uses: supabase/setup-cli@v1
+        with: { version: latest }
+
+      - run: pnpm install --frozen-lockfile
+      - run: supabase start
+      - run: pnpm build:seed
+      - run: supabase db reset # migrations + seed, from zero
+      - run: pnpm test:integration
+      - run: SEED_COMPLETE=1 pnpm verify:lineage
