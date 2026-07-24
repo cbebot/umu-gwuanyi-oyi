@@ -32,6 +32,11 @@ const SUPABASE_SHIM = `
     if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if;
     if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if;
   end $$;
+  -- Supabase grants the API roles access to the auth helpers; without this,
+  -- every policy calling auth.uid() fails with "permission denied for schema
+  -- auth" and RLS tests would pass for entirely the wrong reason.
+  grant usage on schema auth to anon, authenticated;
+  grant execute on function auth.uid() to anon, authenticated;
 `;
 
 export interface TestDb {
