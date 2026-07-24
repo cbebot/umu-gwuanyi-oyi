@@ -52,7 +52,8 @@ export function Colophon() {
           ornament drawn from uli. Built in the open, on the kindred&rsquo;s own terms.
         </p>
         <p style={{ fontSize: 'var(--fontSize-small)', color: 'var(--ink-muted)' }}>
-          The studio builds platforms of this kind for communities, institutions and businesses.
+          The studio designs and builds websites, applications and design systems, for communities
+          and for businesses.
         </p>
       </div>
     </footer>
