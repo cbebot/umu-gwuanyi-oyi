@@ -68,6 +68,9 @@ export default function Home() {
           <Link href="/tree" style={{ color: 'var(--ink-accent)' }}>
             The family
           </Link>
+          <Link href="/relate" style={{ color: 'var(--ink-accent)' }}>
+            How are we related?
+          </Link>
           <Link href="/going-home" style={{ color: 'var(--ink-accent)' }}>
             Going home
           </Link>

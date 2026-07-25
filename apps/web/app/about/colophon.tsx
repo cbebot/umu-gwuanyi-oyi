@@ -48,8 +48,10 @@ export function Colophon() {
           >
             Henry Onyx Studio
           </a>
-          , the software practice of Henry Onyx Limited. Set in Oyi Display and Oyi Text, with
-          ornament drawn from uli. Built in the open, on the kindred&rsquo;s own terms.
+          , the software practice of Henry Onyx Limited. Ornament drawn from uli, the linear art of
+          Igbo women. The display face, Oyi Display, is being drawn for this platform; until it is
+          finished the names are set in a serif chosen for its Igbo diacritic coverage. Built in the
+          open, on the kindred&rsquo;s own terms.
         </p>
         <p style={{ fontSize: 'var(--fontSize-small)', color: 'var(--ink-muted)' }}>
           The studio designs and builds websites, applications and design systems, for communities
