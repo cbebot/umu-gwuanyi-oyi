@@ -10,6 +10,7 @@ large, for the names of people, and they are meant to have room.
 """
 
 from __future__ import annotations
+import math
 from geometry import (
     CAP,
     X_HEIGHT,
@@ -51,12 +52,25 @@ def cap_C(cx: float = FULL / 2) -> list:
 
 
 def cap_G(cx: float = FULL / 2) -> list:
+    """
+    G, built as a C whose lower terminal turns up and then in.
+
+    The bar has to MEET the arc. Floating it in the middle of the opening — as
+    it was — leaves the letter reading as a plain C, which in this record turns
+    "Generation" into "Ceneration".
+    """
     r = ROUND_R
+    cy = CAP / 2
+    # The C, opening a narrow gap on the right.
+    a_end = math.radians(340)
+    tx = cx + r * math.cos(a_end)
+    ty = cy + r * math.sin(a_end)
     return [
-        arc(cx, CAP / 2, r, 35, 325),
-        # The bar, turning in — the one place this face allows a joint.
-        stem(cx + r, CAP / 2 - 5, cx + r, CAP / 2 + 60),
-        stem(cx + r - 120, CAP / 2 + 25, cx + r + H, CAP / 2 + 25),
+        arc(cx, cy, r, 40, 340),
+        # Up from the terminal to the middle...
+        stem(tx, ty, tx, cy),
+        # ...then in, to close the G.
+        stem(cx + r * 0.30, cy, tx, cy),
     ]
 
 
@@ -117,8 +131,8 @@ def cap_M(width: float = 620) -> list:
     return [
         stem(70, 0, 70, CAP),
         stem(width - 70, 0, width - 70, CAP),
-        stem(70, CAP, width / 2, CAP * 0.30),
-        stem(width - 70, CAP, width / 2, CAP * 0.30),
+        stem(70, CAP, width / 2, CAP * 0.12),
+        stem(width - 70, CAP, width / 2, CAP * 0.12),
     ]
 
 
@@ -265,12 +279,13 @@ def lc_c(cx: float = LC_FULL / 2) -> list:
     return [arc(cx, X_HEIGHT / 2, LC_R, 40, 320)]
 
 
-def lc_e(width: float = LC_FULL) -> list:
-    cx = width / 2
+def lc_e() -> list:
+    # The bar spans the bowl and stops at its own edge. Running it past the
+    # curve, as it did, made the letter read as a struck-through o.
     cy = X_HEIGHT / 2
     return [
-        arc(cx, cy, LC_R, -20, 300),
-        stem(cx - LC_R - H, cy, cx + LC_R + H, cy),
+        arc(0, cy, LC_R, -18, 300),
+        stem(-LC_R, cy, LC_R, cy),
     ]
 
 
@@ -331,24 +346,38 @@ def lc_q(width: float = LC_BOWL_RIGHT_W) -> list:
 
 
 def lc_g(width: float = LC_BOWL_RIGHT_W) -> list:
-    # Bowl, then a stem down the right side, then a tail turning left. The tail
-    # radius and the stem's end are tied together so the join is exact.
+    """
+    g, with a tail that actually hooks.
+
+    A q has a straight descender; a g turns. The previous tail swept too little
+    and read as a q, which made "Ezugwu" render as "Ezuqwu" — a name misread is
+    the one failure this face cannot have. The hook now sweeps well past the
+    horizontal and rises slightly at its end, the way a drawn stroke finishes.
+    """
     cx = width - 70 - LC_R
     right = cx + LC_R
-    tail_r = 115
+    tail_r = 150
     tail_top = DESCENDER + tail_r
     return [
         *ring(cx, X_HEIGHT / 2, LC_R),
         stem(right, X_HEIGHT / 2, right, tail_top),
-        arc(right - tail_r, tail_top, tail_r, -90, -195),
+        # Start at 0 degrees — the point on the tail circle where the stem
+        # ends — and sweep clockwise past the bottom and up to the left. Any
+        # other start angle detaches the hook from the stem, which is what made
+        # this read as a q.
+        arc(right - tail_r, tail_top, tail_r, 0, -150),
     ]
 
 
-def lc_a(width: float = 540) -> list:
-    cx = width / 2
+def lc_a() -> list:
+    # Single-storey a: a full bowl with a straight stem down its right side,
+    # running the whole x-height. Drawing the bowl as a ring BEHIND a half-height
+    # stem left a visible seam where the two met; the stem now spans the full
+    # height so bowl and stem share one edge.
+    cx = 0.0
     return [
         *ring(cx, X_HEIGHT / 2, LC_R),
-        stem(cx + LC_R, X_HEIGHT / 2, cx + LC_R, 0),
+        stem(cx + LC_R, X_HEIGHT, cx + LC_R, 0),
     ]
 
 
@@ -376,21 +405,28 @@ def lc_l(width: float = 200) -> list:
     return [stem(width / 2, 0, width / 2, ASCENDER)]
 
 
-def lc_t(width: float = 300) -> list:
-    x = width * 0.42
+def lc_t(width: float = 340) -> list:
+    x = width * 0.40
+    r = 85
     return [
-        stem(x, X_HEIGHT + 150, x, 90),
-        arc(x + 90, 90, 90, 180, 300),
-        stem(x - 90, X_HEIGHT - H, x + 130, X_HEIGHT - H),
+        stem(x, X_HEIGHT + 165, x, r),
+        arc(x + r, r, r, 180, 305),
+        stem(x - 95, X_HEIGHT - H, x + 120, X_HEIGHT - H),
     ]
 
 
-def lc_f(width: float = 300) -> list:
-    x = width * 0.58
+def lc_f(width: float = 360) -> list:
+    # A larger hook, swept further, so the f does not read as a t.
+    x = width * 0.62
+    r = 130
     return [
-        stem(x, 0, x, ASCENDER - 110),
-        arc(x - 100, ASCENDER - 110, 100, 0, 110),
-        stem(x - 110, X_HEIGHT - H, x + 130, X_HEIGHT - H),
+        stem(x, 0, x, ASCENDER - r),
+        # The f leans RIGHT at the top, so the centre of the hook sits to the
+        # right of the stem: the arc begins at 180 degrees (the stem top) and
+        # sweeps clockwise up and over. Centring it on the left, as it was,
+        # curled the hook backwards and left the letter reading as a t.
+        arc(x + r, ASCENDER - r, r, 180, 90),
+        stem(x - 120, X_HEIGHT - H, x + 120, X_HEIGHT - H),
     ]
 
 
@@ -424,9 +460,14 @@ def lc_x(width: float = 440) -> list:
 
 
 def lc_y(width: float = 440) -> list:
+    # The two arms meet at a junction ABOVE the baseline, and a single tail
+    # continues from that junction down through the descender. Previously the
+    # right arm ran the whole way alone, which read as a broken v.
+    jx, jy = width / 2, X_HEIGHT * 0.34
     return [
-        stem(60, X_HEIGHT, width * 0.56, 0),
-        stem(width - 60, X_HEIGHT, width * 0.20, DESCENDER),
+        stem(60, X_HEIGHT, jx, jy),
+        stem(width - 60, X_HEIGHT, jx, jy),
+        stem(jx, jy, width * 0.24, DESCENDER),
     ]
 
 

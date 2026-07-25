@@ -205,6 +205,80 @@ def dot(cx: float, cy: float, r: float) -> Contour:
     return wind(out)
 
 
+# ---------------------------------------------------------------------------
+# Spacing.
+#
+# The rhythm of a typeface is decided by its sidebearings, and they cannot be
+# picked by eye per letter — that is what makes a face look homemade. They are
+# derived from the SHAPE of the edge:
+#
+#   flat   a vertical stem (H, I, n, l). Needs the most room.
+#   round  a curve (O, o, C, e). Optically recedes, so it needs LESS, or the
+#          word looks like it has a hole beside every O.
+#   open   a diagonal or an open counter (A, V, L, T). Needs least, because the
+#          white of the letter already does the spacing.
+#
+# Every glyph is then positioned so its ink begins exactly one left sidebearing
+# from the origin, and its advance is measured from its real ink width. No
+# glyph carries a hand-typed width.
+# ---------------------------------------------------------------------------
+SB_FLAT = 88
+SB_ROUND = 58
+SB_OPEN = 34
+
+SIDEBEARING = {"flat": SB_FLAT, "round": SB_ROUND, "open": SB_OPEN}
+
+
+def ink_bounds(contours: Iterable[Contour]) -> tuple[float, float, float, float]:
+    xs: list[float] = []
+    ys: list[float] = []
+    for contour in contours:
+        for op, args in contour:
+            if op == "closePath":
+                continue
+            pts = args if op == "curveTo" else (args,)
+            for x, y in pts:
+                xs.append(x)
+                ys.append(y)
+    if not xs:
+        return (0.0, 0.0, 0.0, 0.0)
+    return (min(xs), min(ys), max(xs), max(ys))
+
+
+def translate(contours: Iterable[Contour], dx: float, dy: float = 0.0) -> list[Contour]:
+    out: list[Contour] = []
+    for contour in contours:
+        moved: Contour = []
+        for op, args in contour:
+            if op == "closePath":
+                moved.append((op, args))
+            elif op == "curveTo":
+                moved.append((op, tuple((p[0] + dx, p[1] + dy) for p in args)))
+            else:
+                moved.append((op, (args[0] + dx, args[1] + dy)))
+        out.append(moved)
+    return out
+
+
+def space(
+    contours: Iterable[Contour],
+    left: str = "flat",
+    right: str = "flat",
+) -> tuple[list[Contour], float]:
+    """
+    Position a glyph on its sidebearings and measure its advance.
+
+    Returns the shifted contours and the advance width, so the letter's rhythm
+    comes from its own shape rather than from a number somebody typed.
+    """
+    contours = list(contours)
+    x0, _y0, x1, _y1 = ink_bounds(contours)
+    lsb = SIDEBEARING[left]
+    rsb = SIDEBEARING[right]
+    shifted = translate(contours, lsb - x0)
+    return shifted, round(lsb + (x1 - x0) + rsb)
+
+
 def draw(pen, contours: Iterable[Contour]) -> None:
     """Play a list of contours into a fontTools pen."""
     for contour in contours:

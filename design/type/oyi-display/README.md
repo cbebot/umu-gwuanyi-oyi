@@ -65,3 +65,38 @@ glyphs so decomposed text still renders, even though everything stored is NFC.
 
 `scripts/lib/font.test.ts` guards the built artefact: format, size budget,
 self-hosting, and complete Igbo coverage read from the font's own cmap.
+
+## Second pass — what was wrong the first time
+
+The face shipped once and was not good enough. Four faults, all found by
+rendering real names and looking at them rather than trusting the build log:
+
+**Spacing was typed, not derived.** Every width and sidebearing was a number
+picked by eye — 60 here, 70 there, 90 elsewhere — so every word had uneven
+rhythm. Sidebearings now come from the SHAPE of each edge: a vertical stem
+("flat") takes the most room, a curve ("round") optically recedes and takes
+less, a diagonal or open counter ("open") takes least. `geometry.space()`
+positions each glyph on those bearings and measures its advance from its real
+ink. No advance width is typed anywhere, and figures are tabular so a column of
+generation numbers lines up.
+
+**`g` read as `q`.** Its tail arc began at −90°, the bottom of its circle, while
+the stem ended at 0°, the circle's right — so the hook started at a point the
+stem never reached and left a detached stub. "Ezugwu" rendered as "Ezuqwu". A
+name misread is the one failure this face cannot have.
+
+**`G` read as `C`.** The crossbar floated in the opening instead of meeting the
+arc, turning "Generation" into "Ceneration". The bar now rises from the lower
+terminal and turns in.
+
+**`f` read as `t`.** Its hook was centred to the left of the stem, so it curled
+backwards. The f leans right, so the centre of curvature belongs to the right.
+
+The rule the three letter faults share: **an arc must begin where the stroke it
+continues ends.** Any other start angle detaches the curve, and at display size
+a detached curve is not a subtlety — it is a different letter.
+
+Kerning was also added: 44 pairs, chosen from the combinations that actually
+occur in this lineage — NWA, OYI, AROKE, and the dotted vowels before round
+forms — rather than a generic list. Compiled into GPOS, so it applies in the
+printed book as well as on screen.

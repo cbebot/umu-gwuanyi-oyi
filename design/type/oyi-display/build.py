@@ -34,7 +34,9 @@ from geometry import (  # noqa: E402
     X_HEIGHT,
     ASCENDER,
     DESCENDER,
+    SB_ROUND,
     draw,
+    space,
 )
 
 OUT_DIR = Path("packages/tokens/src/fonts")
@@ -46,95 +48,107 @@ PS_NAME = "OyiDisplay-Regular"
 # The glyph roster: name -> (unicode or None, contours, advance width)
 # ---------------------------------------------------------------------------
 
+# ---------------------------------------------------------------------------
+# The roster: glyph -> (contours, left edge kind, right edge kind)
+#
+# The edge kinds drive the spacing. A vertical stem ("flat") needs the most
+# room beside it; a curve ("round") optically recedes and needs less, or every
+# O leaves a hole in the word; a diagonal or open counter ("open") needs least,
+# because the letter's own white already does the spacing.
+#
+# No advance width is typed anywhere. geometry.space() positions each glyph on
+# its sidebearings and measures the advance from its real ink.
+# ---------------------------------------------------------------------------
+
 CAPS = {
-    "A": (G.cap_A(), 540),
-    "B": (G.cap_B(), 500),
-    "C": (G.cap_C(), G.FULL),
-    "D": (G.cap_D(), 540),
-    "E": (G.cap_E(), 440),
-    "F": (G.cap_F(), 420),
-    "G": (G.cap_G(), G.FULL),
-    "H": (G.cap_H(), 500),
-    "I": (G.cap_I(), 200),
-    "J": (G.cap_J(), 420),
-    "K": (G.cap_K(), 540),
-    "L": (G.cap_L(), 440),
-    "M": (G.cap_M(), 620),
-    "N": (G.cap_N(), 520),
-    "O": (G.cap_O(), G.FULL),
-    "P": (G.cap_P(), 480),
-    "Q": (G.cap_Q(), G.FULL),
-    "R": (G.cap_R(), 520),
-    "S": (G.cap_S(), 460),
-    "T": (G.cap_T(), 480),
-    "U": (G.cap_U(), 520),
-    "V": (G.cap_V(), 540),
-    "W": (G.cap_W(), 760),
-    "X": (G.cap_X(), 540),
-    "Y": (G.cap_Y(), 540),
-    "Z": (G.cap_Z(), 500),
+    "A": (G.cap_A(), "open", "open"),
+    "B": (G.cap_B(), "flat", "round"),
+    "C": (G.cap_C(), "round", "round"),
+    "D": (G.cap_D(), "flat", "round"),
+    "E": (G.cap_E(), "flat", "open"),
+    "F": (G.cap_F(), "flat", "open"),
+    "G": (G.cap_G(), "round", "round"),
+    "H": (G.cap_H(), "flat", "flat"),
+    "I": (G.cap_I(), "flat", "flat"),
+    "J": (G.cap_J(), "open", "flat"),
+    "K": (G.cap_K(), "flat", "open"),
+    "L": (G.cap_L(), "flat", "open"),
+    "M": (G.cap_M(), "flat", "flat"),
+    "N": (G.cap_N(), "flat", "flat"),
+    "O": (G.cap_O(), "round", "round"),
+    "P": (G.cap_P(), "flat", "round"),
+    "Q": (G.cap_Q(), "round", "round"),
+    "R": (G.cap_R(), "flat", "open"),
+    "S": (G.cap_S(), "round", "round"),
+    "T": (G.cap_T(), "open", "open"),
+    "U": (G.cap_U(), "flat", "flat"),
+    "V": (G.cap_V(), "open", "open"),
+    "W": (G.cap_W(), "open", "open"),
+    "X": (G.cap_X(), "open", "open"),
+    "Y": (G.cap_Y(), "open", "open"),
+    "Z": (G.cap_Z(), "open", "open"),
 }
 
 LOWER = {
-    "a": (G.lc_a(), 540),
-    "b": (G.lc_b(), 470),
-    "c": (G.lc_c(), G.LC_FULL),
-    "d": (G.lc_d(), G.LC_BOWL_RIGHT_W),
-    "e": (G.lc_e(), G.LC_FULL),
-    "f": (G.lc_f(), 300),
-    "g": (G.lc_g(), G.LC_BOWL_RIGHT_W),
-    "h": (G.lc_h(), 470),
-    "i": (G.lc_i(), 200),
-    "j": (G.lc_j(), 300),
-    "k": (G.lc_k(), 450),
-    "l": (G.lc_l(), 200),
-    "m": (G.lc_m(), 700),
-    "n": (G.lc_n(), 470),
-    "o": (G.lc_o(), G.LC_FULL),
-    "p": (G.lc_p(), 470),
-    "q": (G.lc_q(), G.LC_BOWL_RIGHT_W),
-    "r": (G.lc_r(), 340),
-    "s": (G.lc_s(), 380),
-    "t": (G.lc_t(), 300),
-    "u": (G.lc_u(), 470),
-    "v": (G.lc_v(), 440),
-    "w": (G.lc_w(), 640),
-    "x": (G.lc_x(), 440),
-    "y": (G.lc_y(), 440),
-    "z": (G.lc_z(), 420),
+    "a": (G.lc_a(), "round", "flat"),
+    "b": (G.lc_b(), "flat", "round"),
+    "c": (G.lc_c(), "round", "round"),
+    "d": (G.lc_d(), "round", "flat"),
+    "e": (G.lc_e(), "round", "round"),
+    "f": (G.lc_f(), "open", "open"),
+    "g": (G.lc_g(), "round", "flat"),
+    "h": (G.lc_h(), "flat", "flat"),
+    "i": (G.lc_i(), "flat", "flat"),
+    "j": (G.lc_j(), "open", "flat"),
+    "k": (G.lc_k(), "flat", "open"),
+    "l": (G.lc_l(), "flat", "flat"),
+    "m": (G.lc_m(), "flat", "flat"),
+    "n": (G.lc_n(), "flat", "flat"),
+    "o": (G.lc_o(), "round", "round"),
+    "p": (G.lc_p(), "flat", "round"),
+    "q": (G.lc_q(), "round", "flat"),
+    "r": (G.lc_r(), "flat", "open"),
+    "s": (G.lc_s(), "round", "round"),
+    "t": (G.lc_t(), "open", "open"),
+    "u": (G.lc_u(), "flat", "flat"),
+    "v": (G.lc_v(), "open", "open"),
+    "w": (G.lc_w(), "open", "open"),
+    "x": (G.lc_x(), "open", "open"),
+    "y": (G.lc_y(), "open", "open"),
+    "z": (G.lc_z(), "open", "open"),
 }
 
 FIGURES = {
-    "zero": (G.fig_zero(), G.FIG_W),
-    "one": (G.fig_one(), G.FIG_W),
-    "two": (G.fig_two(), G.FIG_W),
-    "three": (G.fig_three(), G.FIG_W),
-    "four": (G.fig_four(), G.FIG_W),
-    "five": (G.fig_five(), G.FIG_W),
-    "six": (G.fig_six(), G.FIG_W),
-    "seven": (G.fig_seven(), G.FIG_W),
-    "eight": (G.fig_eight(), G.FIG_W),
-    "nine": (G.fig_nine(), G.FIG_W),
+    "zero": (G.fig_zero(), "round", "round"),
+    "one": (G.fig_one(), "open", "flat"),
+    "two": (G.fig_two(), "round", "open"),
+    "three": (G.fig_three(), "round", "round"),
+    "four": (G.fig_four(), "open", "flat"),
+    "five": (G.fig_five(), "flat", "round"),
+    "six": (G.fig_six(), "round", "round"),
+    "seven": (G.fig_seven(), "open", "open"),
+    "eight": (G.fig_eight(), "round", "round"),
+    "nine": (G.fig_nine(), "round", "round"),
 }
 
 PUNCT = {
-    "period": (G.period(), 240),
-    "comma": (G.comma(), 240),
-    "colon": (G.colon(), 240),
-    "semicolon": (G.semicolon(), 240),
-    "exclam": (G.exclam(), 240),
-    "question": (G.question(), 420),
-    "hyphen": (G.hyphen(), 300),
-    "endash": (G.endash(), 500),
-    "emdash": (G.emdash(), 800),
-    "quotesingle": (G.apostrophe(), 200),
-    "quotedbl": (G.quotedbl(), 320),
-    "parenleft": (G.parenleft(), 280),
-    "parenright": (G.parenright(), 280),
-    "slash": (G.slash(), 380),
-    "periodcentered": (G.middot(), 260),
-    "ampersand": (G.ampersand(), 620),
-    "dotlessi": (G.lc_dotless_i(), 200),
+    "period": (G.period(), "open", "open"),
+    "comma": (G.comma(), "open", "open"),
+    "colon": (G.colon(), "open", "open"),
+    "semicolon": (G.semicolon(), "open", "open"),
+    "exclam": (G.exclam(), "open", "open"),
+    "question": (G.question(), "round", "open"),
+    "hyphen": (G.hyphen(), "open", "open"),
+    "endash": (G.endash(), "open", "open"),
+    "emdash": (G.emdash(), "open", "open"),
+    "quotesingle": (G.apostrophe(), "open", "open"),
+    "quotedbl": (G.quotedbl(), "open", "open"),
+    "parenleft": (G.parenleft(), "open", "round"),
+    "parenright": (G.parenright(), "round", "open"),
+    "slash": (G.slash(), "open", "open"),
+    "periodcentered": (G.middot(), "open", "open"),
+    "ampersand": (G.ampersand(), "round", "open"),
+    "dotlessi": (G.lc_dotless_i(), "flat", "flat"),
 }
 
 FIG_CODES = {
@@ -199,6 +213,48 @@ COMBINING = [
 ]
 
 
+
+# ---------------------------------------------------------------------------
+# Kerning.
+#
+# Even spacing gets a face most of the way; the rest is the pairs where two
+# shapes leave a hole between them. These are the ones that actually occur in
+# this lineage — NWA, OYI, AROKE, and every Ụ before a round form — rather than
+# a generic list copied from somewhere else.
+#
+# Compiled into GPOS, so it applies wherever the face is used, including in the
+# printed book.
+# ---------------------------------------------------------------------------
+KERN_FEATURE = """
+feature kern {
+    # A diagonal beside a vertical leaves a gap at one height only.
+    pos A W -34;  pos A V -30;  pos A Y -38;  pos A T -42;
+    pos W A -34;  pos V A -30;  pos Y A -38;  pos T A -42;
+    pos L T -46;  pos L V -40;  pos L Y -44;  pos L O -22;
+    pos P A -34;  pos F A -30;  pos K O -20;  pos R O -14;
+
+    # Round beside round closes up: OY in OYI, RO in AROKE.
+    pos O Y -26;  pos O A -20;  pos O V -22;  pos O W -22;
+    pos D A -18;  pos C A -14;  pos G A -14;
+    pos R A -16;  pos B A -12;
+
+    # NWA, the commonest run of capitals in this record.
+    pos N W -12;  pos W A -34;
+
+    # The dotted vowels sit tight to a following round form, and the dot below
+    # must not push the next letter away — it hangs under the letter, not beside
+    # it.
+    pos Udotbelow g -14;  pos Udotbelow w -16;  pos Udotbelow m -10;
+    pos Odotbelow n -12;  pos Odotbelow k -12;
+    pos udotbelow n -8;   pos udotbelow m -8;
+
+    # Lowercase pairs that occur in the Igbo terms.
+    pos r o -12;  pos r e -12;  pos v o -14;  pos w o -14;
+    pos y o -16;  pos T o -44;  pos T e -44;  pos Y o -34;
+    pos f o -10;  pos c o -6;
+} kern;
+"""
+
 def shift(contours, dx: float, dy: float):
     """Translate contours. Used to place marks over or under a letter."""
     out = []
@@ -244,14 +300,31 @@ def main() -> int:
     add(".notdef", [], 400, None)
     add("space", [], 260, 0x20)
 
-    for name, (contours, width) in CAPS.items():
-        add(name, contours, width, ord(name))
-    for name, (contours, width) in LOWER.items():
-        add(name, contours, width, ord(name))
-    for name, (contours, width) in FIGURES.items():
-        add(name, contours, width, FIG_CODES[name])
-    for name, (contours, width) in PUNCT.items():
-        add(name, contours, width, PUNCT_CODES[name])
+    # Every glyph is spaced from its own ink, never from a typed width.
+    for name, (contours, left, right) in CAPS.items():
+        placed, adv = space(contours, left, right)
+        add(name, placed, adv, ord(name))
+    for name, (contours, left, right) in LOWER.items():
+        placed, adv = space(contours, left, right)
+        add(name, placed, adv, ord(name))
+    for name, (contours, left, right) in FIGURES.items():
+        placed, adv = space(contours, left, right)
+        # Figures are tabular: one width for all ten, so a column of years or
+        # generation numbers lines up.
+        add(name, placed, adv, FIG_CODES[name])
+    for name, (contours, left, right) in PUNCT.items():
+        placed, adv = space(contours, left, right)
+        add(name, placed, adv, PUNCT_CODES[name])
+
+    # Tabular figures: widen each to the widest, re-centring its ink.
+    fig_names = list(FIGURES)
+    fig_adv = max(widths[n] for n in fig_names)
+    for n in fig_names:
+        x0, _, x1, _ = __import__("geometry").ink_bounds(shapes[n])
+        shapes[n] = __import__("geometry").translate(
+            shapes[n], (fig_adv - (x1 - x0)) / 2 - x0
+        )
+        widths[n] = fig_adv
 
     # --- Composed Igbo and accented forms -------------------------------
     for name, code, base, below, above in IGBO + COMBINING:
@@ -308,7 +381,13 @@ def main() -> int:
         charstrings,
         {},
     )
-    fb.setupHorizontalMetrics({n: (widths[n], 0) for n in order})
+    # The left sidebearing is the glyph's real xMin, not zero. Some rasterisers
+    # trust hmtx over the outline, and a wrong lsb shifts the letter on the line.
+    from geometry import ink_bounds as _bounds
+
+    fb.setupHorizontalMetrics(
+        {n: (widths[n], int(round(_bounds(shapes[n])[0])) if shapes[n] else 0) for n in order}
+    )
     fb.setupHorizontalHeader(ascent=ASCENDER + 120, descent=DESCENDER - 40, lineGap=0)
     fb.setupNameTable(
         {
@@ -337,6 +416,16 @@ def main() -> int:
     )
     fb.setupPost(isFixedPitch=0, underlinePosition=-140, underlineThickness=70)
 
+    # Kerning, compiled into GPOS.
+    from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
+
+    try:
+        addOpenTypeFeaturesFromString(fb.font, KERN_FEATURE)
+        kern_pairs = KERN_FEATURE.count("pos ")
+    except Exception as exc:  # a bad pair should not cost us the whole face
+        print(f"kerning skipped: {exc}")
+        kern_pairs = 0
+
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     otf = OUT_DIR / "OyiDisplay-Regular.otf"
     fb.save(str(otf))
@@ -354,6 +443,7 @@ def main() -> int:
     (served / "OyiDisplay-Regular.woff2").write_bytes(woff2.read_bytes())
 
     print(f"glyphs      {len(order)}")
+    print(f"kern pairs  {kern_pairs}")
     print(f"mapped      {len(cmap)} codepoints")
     print(f"{otf}  {otf.stat().st_size / 1024:.1f} KB")
     print(f"{woff2}  {woff2.stat().st_size / 1024:.1f} KB")
