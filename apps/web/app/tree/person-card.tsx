@@ -117,7 +117,12 @@ export function PersonCard({
 
           {/* Living and late are marked with a word as well as a colour: an
               elder reading this should never have to know what a green dot
-              means, and a colour alone fails anyone who cannot see it. */}
+              means, and a colour alone fails anyone who cannot see it.
+
+              A "living" inherited from 2015 and never confirmed since is shown
+              as such. Eleven years have passed and people die every year;
+              telling a family their father is alive when they buried him is not
+              a small error. */}
           {(living || late) && (
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-1)' }}>
               <span
@@ -132,6 +137,9 @@ export function PersonCard({
               <span style={{ color: living ? 'var(--living-indicator)' : 'var(--late-indicator)' }}>
                 {living ? 'Living' : 'Late'}
               </span>
+              {living && person.lifeStatusFrom2015 && (
+                <span style={{ color: 'var(--ink-muted)' }}>in 2015 — not confirmed since</span>
+              )}
             </span>
           )}
         </span>

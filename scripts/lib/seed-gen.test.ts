@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { slugToId, buildSeedSql } from './seed-gen';
-import type { LineageData } from './lineage-schema';
+import type { LineageDataLike } from './lineage-schema';
 
 describe('seed-gen', () => {
   it('slugToId is deterministic', () => {
@@ -13,7 +13,7 @@ describe('seed-gen', () => {
     // This is U + COMBINING DOT BELOW (U+0323), twice — i.e. genuinely decomposed.
     const decomposed = 'U\u0323gwu\u0323';
     expect(decomposed).not.toBe(decomposed.normalize('NFC')); // guard: really is decomposed
-    const d: LineageData = {
+    const d: LineageDataLike = {
       persons: [{ id: 'p', given: decomposed, sex: 'unknown', lifeStatus: 'late' }],
       unions: [],
       houses: [],

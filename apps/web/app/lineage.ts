@@ -19,6 +19,10 @@ export interface Person {
   display: string;
   sex: 'male' | 'female' | 'unknown';
   lifeStatus: 'living' | 'late' | 'unknown';
+  /** When this was confirmed since the 2015 document, if it has been. */
+  lifeStatusConfirmed: string | null;
+  /** True when the status is inherited from 2015 and unconfirmed since. */
+  lifeStatusFrom2015: boolean;
   isFounder: boolean;
   birthOrder: number | null;
   birthOrderLabel: string | null;
@@ -44,8 +48,22 @@ export interface Household {
   notes: string | null;
 }
 
+export interface RecordUpdate {
+  person: string;
+  note: string | null;
+  recordedOn: string | null;
+  dataSource: string | null;
+  changed: string[];
+}
+
 export const people = data.people as Person[];
 export const households = data.households as Household[];
+export const updates = data.updates as RecordUpdate[];
+
+/** What has been recorded about this person since the 2015 document. */
+export function updatesFor(id: string): RecordUpdate[] {
+  return updates.filter((u) => u.person === id);
+}
 
 const byId = new Map(people.map((p) => [p.id, p]));
 const childrenOf = new Map<string, Person[]>();

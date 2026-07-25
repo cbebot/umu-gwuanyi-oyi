@@ -29,6 +29,16 @@
   "unions": [],
   "houses": [],
 
+  "updates": [
+    {
+      "person": "james-onah",
+      "set": { "lifeStatus": "late" },
+      "note": "James Onah has died. In 2015 he was the last surviving son of Onah Nwa Aroke, so with him the seventh generation of that house has passed. The year of his death is not yet recorded — the family should supply it.",
+      "recordedOn": "2026-07",
+      "dataSource": "Reported by Onah Chukwuemeka Henry, 2026"
+    }
+  ],
+
   "children": [
     {
       "child": "chukwuemeka-henry-onah",

@@ -6,6 +6,7 @@ import {
   lineToFounder,
   childrenById,
   householdsOf,
+  updatesFor,
   ORDINALS,
   type Person,
 } from '../../lineage';
@@ -168,6 +169,7 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
   const father = person.fatherId ? getPerson(person.fatherId) : undefined;
   const siblings = father ? childrenById(father.id).filter((s) => s.id !== person.id) : [];
   const children = childrenById(person.id);
+  const changes = updatesFor(person.id);
 
   return (
     <>
@@ -223,6 +225,11 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
                 }}
               >
                 {person.lifeStatus === 'living' ? 'Living' : 'Late'}
+              </span>
+            )}
+            {person.lifeStatus === 'living' && person.lifeStatusFrom2015 && (
+              <span style={{ color: 'var(--ink-muted)' }}>
+                as recorded in 2015, not confirmed since
               </span>
             )}
             {person.titles.map((t) => (
@@ -324,6 +331,46 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
         )}
 
         <TheLine person={person} line={line} />
+
+        {changes.length > 0 && (
+          <section style={{ marginBlockStart: 'var(--space-12)' }}>
+            <h2 style={{ fontSize: 'var(--fontSize-title)' }}>Recorded since 2015</h2>
+            <ol
+              style={{
+                listStyle: 'none',
+                margin: 'var(--space-4) 0 0',
+                padding: 0,
+                display: 'grid',
+                gap: 'var(--space-4)',
+                maxWidth: 'var(--container-prose)',
+              }}
+            >
+              {changes.map((u, i) => (
+                <li
+                  key={i}
+                  style={{
+                    padding: 'var(--space-5)',
+                    background: 'var(--surface-memorial)',
+                    borderInlineStart: 'var(--borderWidth-thick) solid var(--memorial-frame)',
+                    borderRadius: 'var(--radius-md)',
+                  }}
+                >
+                  {u.note && <p style={{ color: 'var(--ink-primary)' }}>{u.note}</p>}
+                  <p
+                    style={{
+                      marginBlockStart: 'var(--space-2)',
+                      fontSize: 'var(--fontSize-small)',
+                      color: 'var(--ink-muted)',
+                    }}
+                  >
+                    {u.recordedOn ? `Recorded ${u.recordedOn}` : 'Recorded since 2015'}
+                    {u.dataSource ? ` · ${u.dataSource}` : ''}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
 
         {(person.notes || person.dataSource) && (
           <section style={{ marginBlockStart: 'var(--space-12)' }}>

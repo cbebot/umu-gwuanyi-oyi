@@ -17,7 +17,7 @@
     { "id": "ezugwuja-onah", "given": "Ezugwuja", "lineage": "Onah Nwa Ezugwu Nwa Aroke", "sex": "male", "lifeStatus": "late", "dataSource": "2015 family history" },
     { "id": "nkwooja-onah", "given": "Nkwooja", "lineage": "Onah Nwa Ezugwu Nwa Aroke", "other": ["Nkw0oja"], "sex": "unknown", "lifeStatus": "unknown", "notes": "Recorded as 'NKW0OJA ONAH NWA EZUGWU NWA ARO' (with a zero for the letter O, and the lineage name cut short) among Oyimaja's children. No birth-order rank and no family section appears for him in the record.", "dataSource": "2015 family history" },
     { "id": "tikili-onah", "given": "Tikili", "lineage": "Onah Nwa Ezugwu Nwa Aroke", "sex": "unknown", "lifeStatus": "unknown", "notes": "Recorded among Oyimaja's children. No birth-order rank and no family section appears for him in the record.", "dataSource": "2015 family history" },
-    { "id": "james-onah", "given": "James", "lineage": "Onah Nwa Ezugwu Nwa Aroke", "sex": "male", "lifeStatus": "late", "notes": "Recorded as the only surviving son of Onah at the time of the 2015 project.", "dataSource": "2015 family history" }
+    { "id": "james-onah", "given": "James", "lineage": "Onah Nwa Ezugwu Nwa Aroke", "sex": "male", "lifeStatus": "living", "notes": "Recorded in 2015 as the only surviving son of Onah at the time of the project. He has died since; see the update on his record.", "dataSource": "2015 family history" }
   ],
   "children": [
     { "child": "ugwu-onah", "father": "onah-nwa-aroke", "house": "onah-house-lolo", "birthOrder": 1, "birthOrderLabel": "FIRST SON" },

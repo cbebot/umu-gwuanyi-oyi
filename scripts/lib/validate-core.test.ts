@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { validateLineage } from './validate-core';
-import type { LineageData } from './lineage-schema';
+import type { LineageDataLike } from './lineage-schema';
 
-const good: LineageData = {
+const good: LineageDataLike = {
   persons: [
     { id: 'onah', given: 'Onah', sex: 'male', lifeStatus: 'late' },
     { id: 'ugwu', given: 'Ugwu', sex: 'male', lifeStatus: 'late' },
@@ -26,7 +26,7 @@ describe('validateLineage', () => {
     expect(validateLineage(bad).errors.join()).toContain('ghost');
   });
   it('flags duplicate birth order under one father as an error', () => {
-    const dup: LineageData = {
+    const dup: LineageDataLike = {
       ...good,
       persons: [...good.persons, { id: 'x', given: 'X', sex: 'male', lifeStatus: 'late' }],
       children: [
@@ -37,7 +37,7 @@ describe('validateLineage', () => {
     expect(validateLineage(dup).errors.join()).toContain('birth order');
   });
   it('errors on a duplicate person id — two people must never share a slug', () => {
-    const clash: LineageData = {
+    const clash: LineageDataLike = {
       persons: [
         { id: 'sunday-ori', given: 'Sunday', sex: 'male', lifeStatus: 'unknown' },
         { id: 'sunday-ori', given: 'Sunday', sex: 'male', lifeStatus: 'unknown' },
@@ -52,7 +52,7 @@ describe('validateLineage', () => {
     // The record has men recorded as married with the wife's name left blank.
     // Those unions are real and must be kept — but with an explicit placeholder,
     // so the gap is visible rather than silently null.
-    const bad: LineageData = {
+    const bad: LineageDataLike = {
       persons: [{ id: 'm', given: 'M', sex: 'male', lifeStatus: 'unknown' }],
       unions: [{ id: 'u', husband: 'm', marriageType: 'unknown' }],
       houses: [],
@@ -60,7 +60,7 @@ describe('validateLineage', () => {
     };
     expect(validateLineage(bad).errors.join()).toContain('wife is not identified');
 
-    const ok: LineageData = {
+    const ok: LineageDataLike = {
       ...bad,
       unions: [
         { id: 'u', husband: 'm', wifeDisplay: 'Name not yet received', marriageType: 'unknown' },
@@ -69,7 +69,7 @@ describe('validateLineage', () => {
     expect(validateLineage(ok).errors).toEqual([]);
   });
   it('errors on duplicate union and house ids', () => {
-    const clash: LineageData = {
+    const clash: LineageDataLike = {
       persons: [{ id: 'm', given: 'M', sex: 'male', lifeStatus: 'unknown' }],
       unions: [
         { id: 'u', husband: 'm', marriageType: 'unknown' },
@@ -86,7 +86,7 @@ describe('validateLineage', () => {
     expect(e).toContain('duplicate house id');
   });
   it('warns (not errors) on duplicate display names — the two Ogechukwus', () => {
-    const twins: LineageData = {
+    const twins: LineageDataLike = {
       persons: [
         { id: 'og1', given: 'Ogechukwu', lineage: 'Enete', sex: 'unknown', lifeStatus: 'living' },
         { id: 'og2', given: 'Ogechukwu', lineage: 'Enete', sex: 'unknown', lifeStatus: 'living' },

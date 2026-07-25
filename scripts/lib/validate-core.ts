@@ -1,6 +1,6 @@
-import type { LineageData } from './lineage-schema';
+import type { LineageDataLike } from './lineage-schema';
 
-export function validateLineage(d: LineageData): { errors: string[]; warnings: string[] } {
+export function validateLineage(d: LineageDataLike): { errors: string[]; warnings: string[] } {
   const errors: string[] = [];
   const warnings: string[] = [];
   // Collect ids first. A duplicate id is fatal: the Sets below would silently
@@ -65,6 +65,20 @@ export function validateLineage(d: LineageData): { errors: string[]; warnings: s
         errors.push(`father '${c.father}': duplicate birth order ${c.birthOrder}`);
       s.add(c.birthOrder);
       bo.set(c.father, s);
+    }
+  }
+
+  // An update that names nobody is a change silently going nowhere — the exact
+  // failure mode the update mechanism exists to prevent.
+  for (const u of d.updates ?? []) {
+    if (!persons.has(u.person)) {
+      errors.push(`update: person '${u.person}' does not exist in the record`);
+    }
+    if (u.set.lifeStatus === 'late' && u.set.deathYear == null && !u.note) {
+      warnings.push(
+        `update for '${u.person}': records a death with neither a year nor a note — ` +
+          `say what is known, even if the year is not`,
+      );
     }
   }
 
