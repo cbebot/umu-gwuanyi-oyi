@@ -7,6 +7,7 @@ export default defineConfig({
     environment: 'node',
     include: ['tests/**/*.test.ts'],
     exclude: ['tests/**/*.pglite.test.ts', '**/node_modules/**'],
+    setupFiles: ['tests/setup-env.ts'],
     hookTimeout: 30000,
     testTimeout: 30000,
   },
