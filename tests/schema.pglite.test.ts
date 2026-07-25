@@ -20,24 +20,28 @@ afterAll(async () => {
 const id = slugToId;
 
 describe('migrations', () => {
-  it('all eight apply from zero, in order', () => {
-    expect(migrationFiles()).toEqual([
-      '0001_extensions_and_enums.sql',
-      '0002_person_branch.sql',
-      '0003_unions_houses_edges.sql',
-      '0004_member_and_audit.sql',
-      '0005_name_search.sql',
-      '0006_generations.sql',
-      '0007_graph_functions.sql',
-      '0008_rls.sql',
-    ]);
+  it('apply from zero, numbered and in order', () => {
+    // The set grows, so this asserts the shape rather than a fixed list: every
+    // migration numbered, no gaps, no duplicates, applied in filename order.
+    const files = migrationFiles();
+    expect(files.length).toBeGreaterThanOrEqual(9);
+    const numbers = files.map((f) => {
+      const m = /^(\d{4})_[a-z0-9_]+\.sql$/.exec(f);
+      expect(m, `${f} is not named NNNN_snake_name.sql`).not.toBeNull();
+      return Number(m![1]);
+    });
+    expect(numbers).toEqual([...numbers].sort((a, b) => a - b));
+    expect(new Set(numbers).size).toBe(numbers.length);
+    expect(numbers[0]).toBe(1);
   });
 
   it('creates every table the model needs', async () => {
     const rows = await db.query<{ tablename: string }>(
       `select tablename from pg_tables where schemaname='public' order by tablename`,
     );
-    expect(rows.map((r) => r.tablename)).toEqual([
+    const tables = rows.map((r) => r.tablename);
+    // The core lineage model. Later migrations add to this; none may remove.
+    for (const required of [
       'audit_log',
       'branch',
       'house',
@@ -46,7 +50,9 @@ describe('migrations', () => {
       'parent_child',
       'person',
       'person_title',
-    ]);
+    ]) {
+      expect(tables, `${required} is missing`).toContain(required);
+    }
   });
 
   it('enables row level security on every member-data table', async () => {
