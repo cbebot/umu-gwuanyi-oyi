@@ -1,0 +1,67 @@
+# Oyi Display
+
+A typeface drawn for the Umu Gwuanyi Oyi kindred. It exists for one reason: to
+set the names of their ancestors, with the Igbo diacritics correct.
+
+## Building
+
+```bash
+python design/type/oyi-display/build.py
+```
+
+Requires `fonttools` and `brotli`. Writes the face to
+`packages/tokens/src/fonts/` and copies the WOFF2 to `apps/web/public/fonts/`
+for serving. `pnpm build:tokens` then fingerprints it into the `@font-face`
+rule, so a redraw is never masked by a browser cache.
+
+## How it is drawn
+
+Uli is made with a single stylus: one weight of line, spare geometry, generous
+space inside the forms. So this face is **monolinear and geometric**, and the
+letters are not drawn as freehand outlines — they are assembled from three
+primitives in `geometry.py`:
+
+| primitive | what it is |
+|---|---|
+| `stem` | a straight stroke of the one weight, at any angle |
+| `arc`  | a segment of a ring, of the one weight |
+| `dot`  | a filled circle |
+
+The weight therefore cannot drift between glyphs, which is the failure that
+makes an amateur typeface look amateur.
+
+### Two rules learned the hard way
+
+**Winding direction.** Overlapping contours fill by the non-zero rule, so two
+strokes wound opposite ways cancel where they cross and punch a hole through the
+letter. Every filled stroke is forced to one direction; the only deliberate
+exception is the inner circle of a `ring`, which must subtract because that hole
+is the counter of an O.
+
+**Tangency is derived, not chosen.** The two bowls of an S meet only when the
+height is exactly four times the bowl radius. Picking a radius by eye leaves the
+arcs short of one another, and at display size that gap reads as a broken
+letter. The same rule governs the figure 3.
+
+## The Igbo characters
+
+This is the whole reason the face exists. `ị Ọ ụ ṅ` and the stacked forms
+`ọ́ ọ̀ ị́ ị̀ ụ́ ụ̀` are **composed**: the letter and the mark are each drawn once,
+and every accented glyph places the same mark at a computed position. That is
+why the dot below sits at the same depth under ị, ọ and ụ, and why a tone mark
+above a vowel that already carries a dot below never collides with it. Fonts
+that draw each accented letter by hand are exactly where that consistency
+breaks down.
+
+Combining marks (U+0323, U+0301, U+0300, U+0307) are included as zero-width
+glyphs so decomposed text still renders, even though everything stored is NFC.
+
+## What is not done
+
+- No italic, no second weight. The face is for names set large.
+- No kerning pairs yet. The next pass should kern the combinations that actually
+  occur in this lineage — `NWA`, `OYI`, `AROKE`, `Ụ` before a round form.
+- No hinting. It is used at display sizes where hinting matters least.
+
+`scripts/lib/font.test.ts` guards the built artefact: format, size budget,
+self-hosting, and complete Igbo coverage read from the font's own cmap.

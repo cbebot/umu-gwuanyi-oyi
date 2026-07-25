@@ -48,9 +48,10 @@ export function Colophon() {
           >
             Henry Onyx Studio
           </a>
-          , the software practice of Henry Onyx Limited. Ornament drawn from uli, the linear art of
-          Igbo women. The display face, Oyi Display, is being drawn for this platform; until it is
-          finished the names are set in a serif chosen for its Igbo diacritic coverage. Built in the
+          , the software practice of Henry Onyx Limited. The names are set in{' '}
+          <strong>Oyi Display</strong>, a typeface drawn for this kindred and for no one else —
+          monolinear, in the logic of uli, the linear art of Igbo women — carrying the full Igbo
+          diacritic set including the stacked tone marks. Ornament drawn from uli also. Built in the
           open, on the kindred&rsquo;s own terms.
         </p>
         <p style={{ fontSize: 'var(--fontSize-small)', color: 'var(--ink-muted)' }}>

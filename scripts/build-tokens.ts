@@ -9,8 +9,22 @@
  * at every call site, which is the entire point of generating the types.
  */
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname } from 'node:path';
 import { resolveAll, themeParity, readTokens, flatten, type ResolvedTokens } from './lib/tokens';
+
+/**
+ * Fingerprint of the face itself. Fonts are cached hard by browsers, so without
+ * this a member who already has the old file keeps seeing it after a redraw —
+ * and so does a developer, which is how a type fix gets "verified" against a
+ * stale cache.
+ */
+function fontVersion(): string {
+  const path = 'packages/tokens/src/fonts/OyiDisplay-Regular.woff2';
+  if (!existsSync(path)) return '0';
+  return createHash('sha256').update(readFileSync(path)).digest('hex').slice(0, 8);
+}
+const FONT_VERSION = fontVersion();
 
 const CSS_OUT = 'packages/tokens/src/tokens.css';
 const TS_OUT = 'packages/tokens/src/generated.ts';
@@ -30,6 +44,21 @@ function buildCss(t: ResolvedTokens): string {
   const component = cssBlock(t.component);
 
   return `${BANNER}
+
+/* Oyi Display — drawn for this kindred. Self-hosted, never a third-party CDN:
+   the pages must not depend on anyone else's uptime, and a request for a font
+   should not tell an outside service who is reading this record.
+   Source and build script: design/type/oyi-display/ */
+@font-face {
+  font-family: 'Oyi Display';
+  src: url('/fonts/OyiDisplay-Regular.woff2?v=${FONT_VERSION}') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  /* No unicode-range: the face carries the Igbo set, and a range that omitted
+     it would silently fall back mid-name — exactly the failure it exists to
+     prevent. */
+}
 
 :root {
   color-scheme: light dark;
