@@ -1,26 +1,42 @@
-import { compoundOf, type Person } from '../lineage';
+import type { Person, Household } from '../lineage';
 import { PersonCard } from './person-card';
 
 /**
  * The compound view: one man, his wives as columns, his children under the
  * mother who bore them.
  *
- * This is the view the brief says will astonish the elders, and it is the one
- * Western genealogy tools cannot draw at all — they assume one spouse and one
- * set of children. Here the mother-house is the organising structure, because
- * that is what Igbo social life actually turns on: children of one mother are
- * nwanne, the closest bond there is; children of the same father by different
- * mothers are of the same father's line, which is a different thing and is not
- * flattened into "sibling".
+ * This is the view the brief says will astonish the elders, and the one Western
+ * genealogy tools cannot draw at all — they assume one spouse and one set of
+ * children. Here the mother-house is the organising structure, because that is
+ * what Igbo social life turns on: children of one mother are nwanne, the
+ * closest bond there is; children of the same father by different mothers are
+ * of the same father's line, which is a different thing and is not flattened
+ * into "sibling".
  *
- * Where the record does not say which wife bore a child, that is shown as an
- * open question rather than the child being quietly assigned to a house.
+ * Households and children are passed in, already read as the viewer, so this
+ * component never reaches for data the viewer may not have.
  */
-export function Compound({ person }: { person: Person }) {
-  const { houses, unplaced } = compoundOf(person.id);
-  if (!houses.length && !unplaced.length) return null;
+export function Compound({
+  person,
+  households,
+  childrenOf,
+}: {
+  person: Person;
+  households: Household[];
+  childrenOf: (fatherId: string) => Person[];
+}) {
+  const kids = childrenOf(person.id);
+  if (!households.length && !kids.length) return null;
 
-  const first = person.sex === 'female' ? 'her' : 'his';
+  const houses = households.map((household) => ({
+    household,
+    children: kids.filter((k) => k.houseId && k.houseId === household.houseId),
+  }));
+  const placed = new Set(houses.flatMap((h) => h.children.map((c) => c.id)));
+  const unplaced = kids.filter((k) => !placed.has(k.id));
+
+  if (!houses.length) return null;
+  const possessive = person.sex === 'female' ? 'her' : 'his';
 
   return (
     <section style={{ marginBlockStart: 'var(--space-12)' }}>
@@ -34,14 +50,14 @@ export function Compound({ person }: { person: Person }) {
       >
         {houses.length > 1
           ? `${person.display} had ${houses.length} wives. Each column is one wife's house, with the children she bore beneath her. Children of one mother are nwanne — the closest bond in the family.`
-          : `${person.display} and ${first} household.`}
+          : `${person.display} and ${possessive} household.`}
       </p>
 
       <div
         style={{
           marginBlockStart: 'var(--space-6)',
           display: 'grid',
-          gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, 17rem), 1fr))`,
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 17rem), 1fr))',
           gap: 'var(--space-5)',
           alignItems: 'start',
         }}

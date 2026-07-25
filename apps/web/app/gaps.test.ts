@@ -2,13 +2,16 @@ import { describe, it, expect } from 'vitest';
 import { findGaps, gapsByKind, gapSummary, kindLabel } from './gaps';
 import { people, households, householdsOf } from './lineage';
 
+// The engine is source-agnostic now; these run it over the transcription.
+const SOURCE = { people, households };
+
 /**
  * The gaps engine is what turns this from a snapshot into a living record, so
  * it has to be right about what is actually missing — and never invent a hole
  * that is not there.
  */
 
-const gaps = findGaps();
+const gaps = findGaps(SOURCE);
 
 describe('the gaps engine', () => {
   it('finds the people whose life status the record does not give', () => {
@@ -105,14 +108,14 @@ describe('the gaps engine', () => {
   });
 
   it('groups and counts consistently with the flat list', () => {
-    const grouped = gapsByKind();
+    const grouped = gapsByKind(SOURCE);
     const total = grouped.reduce((n, g) => n + g.gaps.length, 0);
     expect(total).toBe(gaps.length);
     for (const g of grouped) expect(kindLabel(g.kind)).toBe(g.label);
   });
 
   it('reports completeness as a fraction between 0 and 1', () => {
-    const s = gapSummary();
+    const s = gapSummary(SOURCE);
     expect(s.total).toBe(gaps.length);
     expect(s.completeness).toBeGreaterThan(0);
     expect(s.completeness).toBeLessThanOrEqual(1);

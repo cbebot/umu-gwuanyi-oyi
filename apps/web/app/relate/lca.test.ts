@@ -1,7 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import { describeRelationship } from '@uoy/kinship';
-import { lowestCommonAncestor, relationshipPath, ancestorsOf, pickList } from './lca';
+import { lowestCommonAncestor, relationshipPath, ancestorsOf, pickList, corpusOf } from './lca';
 import { people, getPerson } from '../lineage';
+
+// The engine is corpus-scoped now; these run it over the whole transcription.
+const C = corpusOf(people);
 
 /**
  * These hold the browser-side traversal to the SAME cases tests/graph.test.ts
@@ -10,14 +13,14 @@ import { people, getPerson } from '../lineage';
  */
 
 const rel = (a: string, b: string) => {
-  const p = relationshipPath(a, b);
+  const p = relationshipPath(a, b, C);
   expect(p, `no path between ${a} and ${b}`).not.toBeNull();
   return describeRelationship(p!);
 };
 
 describe('lowest common ancestor', () => {
   it('a father and his son resolve to the father himself', () => {
-    const l = lowestCommonAncestor('onah-nwa-aroke', 'james-onah');
+    const l = lowestCommonAncestor('onah-nwa-aroke', 'james-onah', C);
     expect(l?.id).toBe('onah-nwa-aroke');
     expect(l?.depthA).toBe(0);
     expect(l?.depthB).toBe(1);
@@ -27,20 +30,20 @@ describe('lowest common ancestor', () => {
     // Areji Amoke is an ancestor of everyone. If the rule were wrong, every
     // pair in the kindred would come back as "you both descend from the
     // founder" and the feature would be useless.
-    const l = lowestCommonAncestor('ugwu-onah', 'ezugwuja-onah');
+    const l = lowestCommonAncestor('ugwu-onah', 'ezugwuja-onah', C);
     expect(l?.id).toBe('onah-nwa-aroke');
     expect(l?.id).not.toBe('areji-amoke');
   });
 
   it('walks a full line up to the founder', () => {
-    const up = ancestorsOf('ugwu-onah');
+    const up = ancestorsOf('ugwu-onah', C);
     expect(up.get('onah-nwa-aroke')).toBe(1);
     expect(up.get('ezugwu-nwa-aroke')).toBe(2);
     expect(up.get('areji-amoke')).toBe(6);
   });
 
   it('the founder has no ancestors', () => {
-    expect(ancestorsOf('areji-amoke').size).toBe(0);
+    expect(ancestorsOf('areji-amoke', C).size).toBe(0);
   });
 });
 
@@ -120,7 +123,7 @@ describe('the relationship engine, against the real record', () => {
   it('every person in the record can be related to the founder', () => {
     // If this ever fails, someone has been orphaned from the line.
     for (const p of people) {
-      const path = relationshipPath(p.id, 'areji-amoke');
+      const path = relationshipPath(p.id, 'areji-amoke', C);
       expect(path?.lca, `${p.display} has no path to the founder`).not.toBeNull();
     }
   });
@@ -128,7 +131,7 @@ describe('the relationship engine, against the real record', () => {
 
 describe('the picker', () => {
   it('offers everyone, oldest generation first', () => {
-    const list = pickList();
+    const list = pickList(C);
     expect(list).toHaveLength(people.length);
     expect(getPerson(list[0]!.id)?.generation).toBe(1);
     expect(list[0]!.label).toContain('Areji Amoke');

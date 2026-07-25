@@ -1,33 +1,30 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import {
-  people,
-  getPerson,
-  lineToFounder,
-  childrenById,
-  householdsOf,
-  updatesFor,
-  ORDINALS,
-  type Person,
-} from '../../lineage';
+import { ORDINALS, type Person } from '../../lineage';
+import { readIndex, readHouseholds, slugToId } from '../../lineage-db';
 import { Compound } from '../compound';
 import { PersonCard } from '../person-card';
 import { UliDivider, GenerationMark } from '../../design/uli';
 import { SiteFooter } from '../../site-footer';
 
-export function generateStaticParams() {
-  return people.map((p) => ({ id: p.id }));
-}
+/**
+ * DYNAMIC, deliberately.
+ *
+ * This page shows member data, so it must render per request with the viewer's
+ * own session — that is the only way Row-Level Security can decide what they
+ * see. Pre-rendering it would bake every living person into static HTML at
+ * build time, when there is no viewer, and anyone with the URL could read it.
+ * The database would still be locked down and the website would have walked
+ * around it.
+ */
+export const dynamic = 'force-dynamic';
 
-export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  const p = getPerson(id);
-  return {
-    title: p ? `${p.display} — Umu Gwuanyi Oyi` : 'Umu Gwuanyi Oyi',
-    // The lineage is a family's private inheritance, not public information.
-    robots: { index: false, follow: false },
-  };
-}
+export const metadata = {
+  // Never the person's name in the title: it would leak through a browser
+  // history, a shared screenshot or a link preview even where RLS held.
+  title: 'A member of the family — Umu Gwuanyi Oyi',
+  robots: { index: false, follow: false },
+};
 
 function Label({ children }: { children: React.ReactNode }) {
   return (
@@ -162,14 +159,22 @@ function TheLine({ person, line }: { person: Person; line: Person[] }) {
 
 export default async function PersonPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const person = getPerson(id);
+
+  // Read as the viewer. Relationships are derived only from people this viewer
+  // may see, so the page never shows a name it cannot open — and a row RLS
+  // withholds simply is not here, so the page 404s rather than revealing that
+  // the person exists at all.
+  const view = await readIndex();
+  const uuid = /^[0-9a-f-]{36}$/i.test(id) ? id : slugToId(id);
+  const person = view.get(uuid);
   if (!person) notFound();
 
-  const line = lineToFounder(person.id);
-  const father = person.fatherId ? getPerson(person.fatherId) : undefined;
-  const siblings = father ? childrenById(father.id).filter((s) => s.id !== person.id) : [];
-  const children = childrenById(person.id);
-  const changes = updatesFor(person.id);
+  const line = view.lineToFounder(person.id);
+  const father = person.fatherId ? view.get(person.fatherId) : undefined;
+  const siblings = father ? view.childrenOf(father.id).filter((s) => s.id !== person.id) : [];
+  const children = view.childrenOf(person.id);
+  const households = await readHouseholds(person.id);
+  const changes: Array<{ note: string | null; recordedOn: string | null; dataSource: string | null }> = [];
 
   return (
     <>
@@ -267,7 +272,7 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
                 </p>
                 <div style={{ marginBlockStart: 'var(--space-2)', maxWidth: '28rem' }}>
                   {person.otherFathers.map((f) => {
-                    const p = f.id ? getPerson(f.id) : undefined;
+                    const p = f.id ? view.get(f.id) : undefined;
                     return p ? <PersonCard key={p.id} person={p} /> : null;
                   })}
                 </div>
@@ -276,12 +281,12 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
           </section>
         )}
 
-        <Compound person={person} />
+        <Compound person={person} households={households} childrenOf={view.childrenOf} />
 
         {/* Only when there is no compound to show them in. Where a man has
             households, his children belong under the mother who bore them, and
             listing them flat again would repeat every name on the page. */}
-        {children.length > 0 && householdsOf(person.id).length === 0 && (
+        {children.length > 0 && households.length === 0 && (
           <section style={{ marginBlockStart: 'var(--space-12)' }}>
             <h2 style={{ fontSize: 'var(--fontSize-title)' }}>Children</h2>
             <ol

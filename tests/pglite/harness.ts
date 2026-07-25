@@ -31,6 +31,10 @@ const SUPABASE_SHIM = `
   do $$ begin
     if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if;
     if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if;
+    -- Supabase also has service_role, which bypasses RLS. Creating it here is
+    -- not decoration: migration 0010 grants to it, and a shim that omits a role
+    -- the real database has will fail a migration that would have succeeded.
+    if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role; end if;
   end $$;
   -- Supabase grants the API roles access to the auth helpers; without this,
   -- every policy calling auth.uid() fails with "permission denied for schema

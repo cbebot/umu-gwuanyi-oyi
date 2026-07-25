@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { describeRelationship } from '@uoy/kinship';
-import { getPerson } from '../lineage';
-import { relationshipPath, pickList } from './lca';
+import { readIndex } from '../lineage-db';
+import { relationshipPath, pickList, corpusOf } from './lca';
 import { UliDivider, GenerationMark } from '../design/uli';
 import { SiteFooter } from '../site-footer';
 
@@ -9,6 +9,9 @@ export const metadata = {
   title: 'How are we related — Umu Gwuanyi Oyi',
   robots: { index: false, follow: false },
 };
+
+// Dynamic: the names on offer depend on who is asking.
+export const dynamic = 'force-dynamic';
 
 /**
  * How are we related.
@@ -67,11 +70,16 @@ export default async function RelatePage({
   searchParams: Promise<{ a?: string; b?: string }>;
 }) {
   const { a: aId, b: bId } = await searchParams;
-  const options = pickList();
 
-  const a = aId ? getPerson(aId) : undefined;
-  const b = bId ? getPerson(bId) : undefined;
-  const path = a && b ? relationshipPath(a.id, b.id) : null;
+  // The picker offers only the people this viewer may see, because that is the
+  // only set it is given. A stranger cannot enumerate the family from here.
+  const view = await readIndex();
+  const corpus = corpusOf(view.people);
+  const options = pickList(corpus);
+
+  const a = aId ? corpus.get(aId) : undefined;
+  const b = bId ? corpus.get(bId) : undefined;
+  const path = a && b ? relationshipPath(a.id, b.id, corpus) : null;
   const result = path ? describeRelationship(path) : null;
   const samePerson = a && b && a.id === b.id;
 

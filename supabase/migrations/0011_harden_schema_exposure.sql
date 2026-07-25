@@ -1,4 +1,10 @@
--- 0010_harden_schema_exposure.sql
+-- 0011_harden_schema_exposure.sql
+--
+-- Numbered AFTER 0010_function_privileges deliberately. That migration revokes
+-- on public.is_verified() and its siblings by their unqualified names; this one
+-- moves those functions into the `private` schema. Run in the other order, the
+-- revokes would fail to resolve. The live database applied them this way round
+-- and this numbering makes a rebuild from zero do the same.
 --
 -- Closes every finding from Supabase's own security linter. All of them come
 -- down to one thing: `public` is the API schema, so anything living there is

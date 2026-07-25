@@ -1,5 +1,21 @@
-import { people, getPerson } from '../lineage';
+import type { Person } from '../lineage';
 import type { RelationshipPath } from '@uoy/kinship';
+
+/**
+ * The engine works over a GIVEN set of people, never a global one.
+ *
+ * That is what keeps the picker honest: it can only ever offer names the
+ * viewer is entitled to see, because those are the only names it is handed.
+ */
+export interface Corpus {
+  people: Person[];
+  get(id: string): Person | undefined;
+}
+
+export function corpusOf(people: Person[]): Corpus {
+  const byId = new Map(people.map((p) => [p.id, p]));
+  return { people, get: (id) => byId.get(id) };
+}
 
 /**
  * Lowest common ancestor, over the record as it stands.
@@ -16,7 +32,7 @@ import type { RelationshipPath } from '@uoy/kinship';
  */
 
 /** Every ancestor of a person, with the shortest distance up to each. */
-export function ancestorsOf(id: string): Map<string, number> {
+export function ancestorsOf(id: string, c: Corpus): Map<string, number> {
   const out = new Map<string, number>();
   let frontier = [id];
   let depth = 0;
@@ -26,7 +42,7 @@ export function ancestorsOf(id: string): Map<string, number> {
     depth++;
     const next: string[] = [];
     for (const cur of frontier) {
-      const p = getPerson(cur);
+      const p = c.get(cur);
       if (!p?.fatherId) continue;
       if (!out.has(p.fatherId)) out.set(p.fatherId, depth);
       if (!seen.has(p.fatherId)) {
@@ -45,12 +61,12 @@ export interface Lca {
   depthB: number;
 }
 
-export function lowestCommonAncestor(a: string, b: string): Lca | null {
+export function lowestCommonAncestor(a: string, b: string, c: Corpus): Lca | null {
   // A person counts as their own ancestor at distance zero, so a father and his
   // son resolve to the father rather than to his father.
-  const aa = new Map(ancestorsOf(a));
+  const aa = new Map(ancestorsOf(a, c));
   aa.set(a, 0);
-  const bb = new Map(ancestorsOf(b));
+  const bb = new Map(ancestorsOf(b, c));
   bb.set(b, 0);
 
   let best: Lca | null = null;
@@ -63,13 +79,13 @@ export function lowestCommonAncestor(a: string, b: string): Lca | null {
 }
 
 /** The payload the kinship engine consumes. Shape matches relationship_path(). */
-export function relationshipPath(aId: string, bId: string): RelationshipPath | null {
-  const a = getPerson(aId);
-  const b = getPerson(bId);
+export function relationshipPath(aId: string, bId: string, c: Corpus): RelationshipPath | null {
+  const a = c.get(aId);
+  const b = c.get(bId);
   if (!a || !b) return null;
 
-  const lca = lowestCommonAncestor(aId, bId);
-  const lcaPerson = lca ? getPerson(lca.id) : undefined;
+  const lca = lowestCommonAncestor(aId, bId, c);
+  const lcaPerson = lca ? c.get(lca.id) : undefined;
 
   return {
     a: aId,
@@ -94,8 +110,8 @@ export function relationshipPath(aId: string, bId: string): RelationshipPath | n
 }
 
 /** Everyone, ordered for a picker: by generation, then by name. */
-export function pickList(): Array<{ id: string; label: string }> {
-  return [...people]
+export function pickList(c: Corpus): Array<{ id: string; label: string }> {
+  return [...c.people]
     .sort((x, y) => x.generation - y.generation || x.display.localeCompare(y.display))
     .map((p) => ({
       id: p.id,

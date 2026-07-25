@@ -1,8 +1,8 @@
-import { generations, founder, childrenById, people } from '../lineage';
+import Link from 'next/link';
+import { readIndex, viewerStanding } from '../lineage-db';
 import { PersonCard } from './person-card';
 import { UliDivider } from '../design/uli';
 import { SiteFooter } from '../site-footer';
-import { describe } from '../lineage-stats';
 import { placeLine } from '../place';
 
 export const metadata = {
@@ -11,15 +11,20 @@ export const metadata = {
 };
 
 /**
- * The generation river: the family read downward, one generation at a time.
+ * DYNAMIC, deliberately.
  *
- * Rendered entirely on the server, so the browser receives markup and no data.
- * That matters more here than anywhere — this is the page a member opens on a
- * cheap phone over a weak network, and it must arrive.
+ * Which people a viewer may see is decided by their session, not at build time.
+ * Pre-rendering this would bake every living member into static HTML with no
+ * viewer present — the database would still be locked down and the website
+ * would have walked straight around it.
  */
-export default function TreePage() {
-  const byGeneration = generations();
-  const root = founder();
+export const dynamic = 'force-dynamic';
+
+export default async function TreePage() {
+  const view = await readIndex();
+  const standing = await viewerStanding();
+  const byGeneration = view.byGeneration();
+  const root = view.founder();
 
   return (
     <>
@@ -50,27 +55,52 @@ export default function TreePage() {
           >
             The family
           </h1>
-          <p
-            style={{
-              marginBlockStart: 'var(--space-4)',
-              fontSize: 'var(--fontSize-body-lg)',
-              color: 'var(--ink-secondary)',
-              maxWidth: 'var(--container-prose)',
-            }}
-          >
-            Everyone begins with {root.display}, who founded Amama. Each generation below is his
-            children&rsquo;s children. Touch any name to see that person, their household, and their
-            line back to him.
-          </p>
-          <p
-            style={{
-              marginBlockStart: 'var(--space-3)',
-              color: 'var(--ink-muted)',
-              maxWidth: 'var(--container-prose)',
-            }}
-          >
-            {describe()}. The record is not complete — many are still to be added.
-          </p>
+          {root && (
+            <p
+              style={{
+                marginBlockStart: 'var(--space-4)',
+                fontSize: 'var(--fontSize-body-lg)',
+                color: 'var(--ink-secondary)',
+                maxWidth: 'var(--container-prose)',
+              }}
+            >
+              Everyone begins with {root.display}, who founded Amama. Touch any name to see that
+              person, their household, and their line back to him.
+            </p>
+          )}
+
+          {/* Say plainly what is being withheld. A tree that is quietly short
+              looks broken; one that explains itself invites the reader in. */}
+          {!standing.signedIn && (
+            <div
+              style={{
+                marginBlockStart: 'var(--space-5)',
+                padding: 'var(--space-5)',
+                background: 'var(--surface-raised)',
+                border: 'var(--borderWidth-hairline) solid var(--border-subtle)',
+                borderInlineStart: 'var(--borderWidth-thick) solid var(--border-accent)',
+                borderRadius: 'var(--radius-md)',
+                maxWidth: 'var(--container-prose)',
+              }}
+            >
+              <p style={{ color: 'var(--ink-primary)' }}>
+                You are seeing {standing.visible}{' '}
+                {standing.visible === 1 ? 'person' : 'people'} — the founding generations and those
+                long departed.
+              </p>
+              <p
+                style={{
+                  marginBlockStart: 'var(--space-2)',
+                  color: 'var(--ink-muted)',
+                  fontSize: 'var(--fontSize-small)',
+                }}
+              >
+                The living members of the kindred are not shown to anyone who has not been verified
+                by the elders. This is not the interface hiding them — the database itself does not
+                return them.
+              </p>
+            </div>
+          )}
           <UliDivider />
         </header>
 
@@ -84,12 +114,7 @@ export default function TreePage() {
                 flexWrap: 'wrap',
               }}
             >
-              <h2
-                style={{
-                  fontSize: 'var(--fontSize-title)',
-                  color: 'var(--ink-primary)',
-                }}
-              >
+              <h2 style={{ fontSize: 'var(--fontSize-title)', color: 'var(--ink-primary)' }}>
                 Generation {generation}
               </h2>
               <span style={{ fontSize: 'var(--fontSize-small)', color: 'var(--ink-muted)' }}>
@@ -116,6 +141,19 @@ export default function TreePage() {
           </section>
         ))}
 
+        {view.people.length === 0 && (
+          <p
+            style={{
+              marginBlockStart: 'var(--space-10)',
+              color: 'var(--ink-muted)',
+              maxWidth: 'var(--container-prose)',
+            }}
+          >
+            Nothing is available to show. If the database is not configured, the record cannot be
+            read — see the README for setup.
+          </p>
+        )}
+
         <section style={{ marginBlockStart: 'var(--space-16)' }}>
           <UliDivider />
           <p
@@ -125,9 +163,10 @@ export default function TreePage() {
               maxWidth: 'var(--container-prose)',
             }}
           >
-            {people.length} people are recorded so far, and {childrenById(root.id).length} lines run
-            from {root.display}. If someone is missing, bring their name — that is how the record
-            stays alive.
+            If someone is missing, bring their name — that is how the record stays alive.{' '}
+            <Link href="/going-home" style={{ color: 'var(--ink-accent)' }}>
+              Going home
+            </Link>
           </p>
         </section>
       </main>

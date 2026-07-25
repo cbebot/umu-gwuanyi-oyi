@@ -1,11 +1,4 @@
-import {
-  people,
-  households,
-  childrenById,
-  householdsOf,
-  getPerson,
-  type Person,
-} from './lineage';
+import type { Person, Household } from './lineage';
 
 /**
  * The gaps engine.
@@ -80,7 +73,16 @@ export function kindLabel(k: GapKind): string {
  * The nearest person who would plausibly know about someone: their father, then
  * their eldest recorded brother, then their father's father.
  */
-function whoWouldKnow(p: Person): { person: Person; why: string } | null {
+export interface GapSource {
+  people: Person[];
+  households: Household[];
+}
+
+function whoWouldKnow(
+  p: Person,
+  getPerson: (id: string) => Person | undefined,
+  childrenById: (id: string) => Person[],
+): { person: Person; why: string } | null {
   const father = p.fatherId ? getPerson(p.fatherId) : undefined;
   if (father && father.lifeStatus !== 'late') {
     return { person: father, why: 'their father' };
@@ -103,8 +105,10 @@ function gapFor(
   p: Person,
   question: string,
   weight: number,
+  getPerson: (id: string) => Person | undefined,
+  childrenById: (id: string) => Person[],
 ): Gap {
-  const ask = whoWouldKnow(p);
+  const ask = whoWouldKnow(p, getPerson, childrenById);
   return {
     id: `${kind}:${p.id}`,
     kind,
@@ -118,15 +122,31 @@ function gapFor(
   };
 }
 
-/** Everything the record does not yet know. */
-export function findGaps(): Gap[] {
+/**
+ * Everything the record does not yet know, over the set it is given.
+ *
+ * The set matters: this runs over the people the VIEWER may see, so an elder
+ * gets the whole record's gaps and nobody else gets a list of names they were
+ * never entitled to read.
+ */
+export function findGaps(source: GapSource): Gap[] {
+  const { people, households } = source;
+  const byId = new Map(people.map((p) => [p.id, p]));
+  const getPerson = (id: string) => byId.get(id);
+  const kids = new Map<string, Person[]>();
+  for (const p of people) {
+    if (p.fatherId) kids.set(p.fatherId, [...(kids.get(p.fatherId) ?? []), p]);
+  }
+  const childrenById = (f: string) => kids.get(f) ?? [];
+  const householdsOf = (h: string) => households.filter((x) => x.husbandId === h);
+
   const gaps: Gap[] = [];
 
   for (const p of people) {
     // A person with no given and no lineage name — the unnamed twins.
     if (!p.given && !p.lineage) {
       gaps.push(
-        gapFor('person-unnamed', p, `What are the names of ${p.display.toLowerCase()}?`, 90),
+        gapFor('person-unnamed', p, `What are the names of ${p.display.toLowerCase()}?`, 90, getPerson, childrenById),
       );
       continue;
     }
@@ -135,12 +155,12 @@ export function findGaps(): Gap[] {
       const g = they(p);
       const verb = g.subj === 'they' ? 'have' : 'has';
       gaps.push(
-        gapFor('life-status', p, `Is ${p.display} living, or ${verb} ${g.subj} passed?`, 100),
+        gapFor('life-status', p, `Is ${p.display} living, or ${verb} ${g.subj} passed?`, 100, getPerson, childrenById),
       );
     }
 
     if (p.sex === 'unknown') {
-      gaps.push(gapFor('sex', p, `Is ${p.display} a man or a woman?`, 60));
+      gaps.push(gapFor('sex', p, `Is ${p.display} a man or a woman?`, 60, getPerson, childrenById));
     }
 
     // Only meaningful where the father had more than one house: otherwise there
@@ -153,6 +173,8 @@ export function findGaps(): Gap[] {
           p,
           `Which of ${father?.display ?? 'his father'}'s wives was the mother of ${p.display}?`,
           80,
+          getPerson,
+          childrenById,
         ),
       );
     }
@@ -179,8 +201,8 @@ export function findGaps(): Gap[] {
   return gaps.sort((a, b) => b.weight - a.weight || a.subject.localeCompare(b.subject));
 }
 
-export function gapsByKind(): Array<{ kind: GapKind; label: string; gaps: Gap[] }> {
-  const all = findGaps();
+export function gapsByKind(source: GapSource): Array<{ kind: GapKind; label: string; gaps: Gap[] }> {
+  const all = findGaps(source);
   const kinds = [...new Set(all.map((g) => g.kind))];
   return kinds
     .map((kind) => ({ kind, label: kindLabel(kind), gaps: all.filter((g) => g.kind === kind) }))
@@ -194,8 +216,9 @@ export interface GapSummary {
   completeness: number;
 }
 
-export function gapSummary(): GapSummary {
-  const grouped = gapsByKind();
+export function gapSummary(source: GapSource): GapSummary {
+  const grouped = gapsByKind(source);
+  const { people, households } = source;
   const total = grouped.reduce((n, g) => n + g.gaps.length, 0);
   // Three checks per person (status, sex, mother) plus one per household.
   const checks = people.length * 3 + households.length;

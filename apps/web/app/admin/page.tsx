@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { gapsByKind, gapSummary, findGaps } from '../gaps';
+import { readIndex, readHouseholds } from '../lineage-db';
+import { supabase } from '../supabase';
 import { journeyHome, place } from '../place';
 import { UliDivider } from '../design/uli';
 import { SiteFooter } from '../site-footer';
@@ -8,6 +10,10 @@ export const metadata = {
   title: 'Elders — Umu Gwuanyi Oyi',
   robots: { index: false, follow: false },
 };
+
+// Dynamic, and gated. This page lists the family's open questions by name; it
+// must never be pre-rendered and must never be served to a stranger.
+export const dynamic = 'force-dynamic';
 
 /**
  * The elders' dashboard.
@@ -62,10 +68,31 @@ function Stat({ value, label }: { value: string; label: string }) {
   );
 }
 
-export default function AdminPage() {
-  const summary = gapSummary();
-  const grouped = gapsByKind();
-  const all = findGaps();
+export default async function AdminPage() {
+  // Who is asking. The elders' dashboard names living people and the gaps in
+  // their records, so it is closed to everyone else.
+  const db = await supabase();
+  const {
+    data: { user },
+  } = await db.auth.getUser();
+
+  let isElder = false;
+  if (user) {
+    const { data } = await db.from('member').select('role, is_verified').eq('id', user.id).maybeSingle();
+    isElder = Boolean(data && data.is_verified && ['elder', 'admin', 'developer'].includes(data.role));
+  }
+
+  if (!isElder) return <Locked signedIn={Boolean(user)} />;
+
+  const view = await readIndex();
+  const households = (
+    await Promise.all(view.people.map((p) => readHouseholds(p.id)))
+  ).flat();
+  const source = { people: view.people, households };
+
+  const summary = gapSummary(source);
+  const grouped = gapsByKind(source);
+  const all = findGaps(source);
   const unanswered = journeyHome.filter((s) => !s.supplied);
   const withSomeoneToAsk = all.filter((g) => g.askWho).length;
 
@@ -332,5 +359,77 @@ function AnswerBox({ placeholder }: { placeholder: string }) {
         would not be kept, so the field is closed rather than losing what you write.
       </p>
     </div>
+  );
+}
+
+/**
+ * What a non-elder sees.
+ *
+ * The dashboard lists living people by name alongside the gaps in their
+ * records, so it is closed to everyone else — and it says so plainly rather
+ * than pretending the page does not exist. Being told "this is for the elders"
+ * is respectful; a blank 404 is not.
+ */
+function Locked({ signedIn }: { signedIn: boolean }) {
+  return (
+    <>
+      <main
+        style={{
+          maxWidth: 'var(--container-default)',
+          margin: '0 auto',
+          padding: 'var(--space-16) var(--space-5)',
+        }}
+      >
+        <p
+          style={{
+            fontSize: 'var(--fontSize-caption)',
+            letterSpacing: 'var(--letterSpacing-label)',
+            textTransform: 'uppercase',
+            color: 'var(--ink-muted)',
+          }}
+        >
+          {place.kindred}
+        </p>
+        <h1
+          style={{
+            fontSize: 'var(--fontSize-display)',
+            lineHeight: 'var(--lineHeight-name)',
+            marginBlockStart: 'var(--space-2)',
+          }}
+        >
+          This page is for the elders
+        </h1>
+        <UliDivider />
+        <p
+          style={{
+            marginBlockStart: 'var(--space-6)',
+            fontSize: 'var(--fontSize-body-lg)',
+            color: 'var(--ink-secondary)',
+            maxWidth: 'var(--container-prose)',
+          }}
+        >
+          It lists the family&rsquo;s open questions, and it names living people while doing so.
+          {signedIn
+            ? ' Your account is not recorded as an elder of the kindred. If it should be, an elder can grant it.'
+            : ' Sign in as a verified elder to open it.'}
+        </p>
+        <p
+          style={{
+            marginBlockStart: 'var(--space-6)',
+            color: 'var(--ink-muted)',
+            maxWidth: 'var(--container-prose)',
+          }}
+        >
+          Nothing is being hidden by the interface — the database itself does not return this
+          record to an account without standing.
+        </p>
+        <p style={{ marginBlockStart: 'var(--space-8)' }}>
+          <Link href="/tree" style={{ color: 'var(--ink-accent)' }}>
+            Back to the family
+          </Link>
+        </p>
+      </main>
+      <SiteFooter />
+    </>
   );
 }
