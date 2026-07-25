@@ -21,10 +21,12 @@
     "validate": "tsx scripts/validate.ts",
     "build:seed": "tsx scripts/build-seed.ts",
     "build:tokens": "tsx scripts/build-tokens.ts",
-    "verify:lineage": "tsx scripts/verify-lineage.ts"
+    "verify:lineage": "tsx scripts/verify-lineage.ts",
+    "seed:remote": "tsx scripts/seed-remote.ts"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.5.4",
+    "@supabase/supabase-js": "^2.110.8",
     "@types/node": "^22.10.0",
     "@types/pg": "^8.11.0",
     "@uoy/kinship": "workspace:*",
