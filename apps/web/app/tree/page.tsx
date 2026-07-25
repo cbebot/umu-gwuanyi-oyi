@@ -3,6 +3,7 @@ import { PersonCard } from './person-card';
 import { UliDivider } from '../design/uli';
 import { SiteFooter } from '../site-footer';
 import { describe } from '../lineage-stats';
+import { placeLine } from '../place';
 
 export const metadata = {
   title: 'The family — Umu Gwuanyi Oyi',
@@ -38,7 +39,7 @@ export default function TreePage() {
               color: 'var(--ink-muted)',
             }}
           >
-            Amama · Oyi · Enugu State
+            {placeLine}
           </p>
           <h1
             style={{

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { UliDivider } from './design/uli';
 import { SiteFooter } from './site-footer';
 import { describe } from './lineage-stats';
+import { placeLine } from './place';
 
 export default function Home() {
   return (
@@ -21,7 +22,7 @@ export default function Home() {
             color: 'var(--ink-muted)',
           }}
         >
-          Amama · Oyi · Enugu State
+          {placeLine}
         </p>
         <h1
           style={{
@@ -56,7 +57,20 @@ export default function Home() {
           Households are still to be entered and living members still to be added, and that number
           should rise every time one is.
         </p>
-        <p style={{ marginBlockStart: 'var(--space-8)' }}>
+        <p
+          style={{
+            marginBlockStart: 'var(--space-8)',
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: 'var(--space-5)',
+          }}
+        >
+          <Link href="/tree" style={{ color: 'var(--ink-accent)' }}>
+            The family
+          </Link>
+          <Link href="/going-home" style={{ color: 'var(--ink-accent)' }}>
+            Going home
+          </Link>
           <Link href="/about" style={{ color: 'var(--ink-accent)' }}>
             About this platform
           </Link>

@@ -1,8 +1,13 @@
 # Umu Gwuanyi Oyi — Community Heritage Platform
 
-A living digital home for the **Umu Gwuanyi Oyi** kindred of **Amama village (Oyi, Enugu
-State, Nigeria)** — an Igbo patrilineal community whose recorded lineage runs from the
-founder **Areji Amoke** to the children being born today.
+A living digital home for the **Umu Gwuanyi Oyi** kindred of **Amama, in Owere Ede-Oballa,
+Nsukka Local Government Area, Enugu State, Nigeria** — an Igbo patrilineal community whose
+recorded lineage runs from the founder **Areji Amoke** to the children being born today.
+
+> **On the name "Oyi":** it is a name in the lineage — Ugwuanyi Oyi, son of Onye-ukwunna — and
+> not a place. It was mistaken for a local government area early in this build and has been
+> corrected. The place is defined once, in `apps/web/app/place.ts`, and every page reads from
+> there so it can never drift.
 
 The family history was written by hand in 2015 because the kindred feared losing it. This
 platform is where that record stops being fragile.

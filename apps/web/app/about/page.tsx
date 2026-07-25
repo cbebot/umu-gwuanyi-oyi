@@ -52,9 +52,9 @@ export default function AboutPage() {
 
       <Section title="What this is">
         <p style={{ fontSize: 'var(--fontSize-body-lg)', color: 'var(--ink-secondary)' }}>
-          This is the record of Umu Gwuanyi Oyi — the kindred of Amama village, in Oyi, Enugu
-          State. It holds the family line from Areji Amoke, who founded Amama, down to the children
-          being born today.
+          This is the record of Umu Gwuanyi Oyi — the kindred of Amama, in Owere Ede-Oballa, Nsukka
+          Local Government Area, Enugu State. It holds the family line from Areji Amoke, who founded
+          Amama, down to the children being born today.
         </p>
         <p>
           It is here so that the family can see itself: so a child can find their own name and walk
