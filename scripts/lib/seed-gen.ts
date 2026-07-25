@@ -20,8 +20,9 @@ export function buildSeedSql(d: LineageData): string {
     const display = p.display ?? [p.given, p.lineage].filter(Boolean).join(' ');
     const others = `array[${(p.other ?? []).map(q).join(',')}]::text[]`;
     L.push(
-      `insert into person(id,given_names,lineage_name,other_names,display_name,sex,life_status,birth_year,is_founder,data_source,notes) values (` +
-        `${id(p.id)},${q(p.given)},${q(p.lineage)},${others},${q(display)},'${p.sex}','${p.lifeStatus}',${qi(p.birthYear)},${qb(p.isFounder)},${q(p.dataSource)},${q(p.notes)}) on conflict (id) do nothing;`,
+      `insert into person(id,given_names,lineage_name,other_names,display_name,sex,life_status,birth_year,is_founder,occupation,current_city,current_country,biography,data_source,notes) values (` +
+        `${id(p.id)},${q(p.given)},${q(p.lineage)},${others},${q(display)},'${p.sex}','${p.lifeStatus}',${qi(p.birthYear)},${qb(p.isFounder)},` +
+        `${q(p.occupation)},${q(p.currentCity)},${q(p.currentCountry)},${q(p.biography)},${q(p.dataSource)},${q(p.notes)}) on conflict (id) do nothing;`,
     );
     for (const t of p.titles ?? [])
       L.push(

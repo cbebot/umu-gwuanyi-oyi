@@ -11,6 +11,10 @@ export const PersonInput = z.object({
   birthYear: z.number().int().optional(),
   isFounder: z.boolean().optional(),
   titles: z.array(z.object({ title: z.string(), note: z.string().optional() })).optional(),
+  occupation: z.string().optional(),
+  currentCity: z.string().optional(),
+  currentCountry: z.string().optional(),
+  biography: z.string().optional(),
   dataSource: z.string().optional(),
   notes: z.string().optional(),
 });

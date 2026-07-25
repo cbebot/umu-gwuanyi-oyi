@@ -1,0 +1,44 @@
+{
+  "$comment": [
+    "PEOPLE ADDED SINCE THE 2015 DOCUMENT.",
+    "",
+    "Files 00-60 are the 2015 family history as it was written, and they stay",
+    "that way — that record is a historical artefact and must not be edited to",
+    "include people who were not in it. Everyone recorded since belongs here,",
+    "each carrying their own dataSource so it is always clear who said what and",
+    "when.",
+    "",
+    "Every entry here is pending the elders' confirmation. Nothing in this file",
+    "is settled until they say so."
+  ],
+
+  "persons": [
+    {
+      "id": "chukwuemeka-henry-onah",
+      "given": "Chukwuemeka Henry",
+      "lineage": "Onah Nwa Aroke",
+      "other": ["Onah Chukwuemeka Henry"],
+      "sex": "male",
+      "lifeStatus": "living",
+      "occupation": "Software engineer",
+      "notes": "Not in the 2015 document. Son of Ezugwuja Onah, born in his father's house. Kevin Onah, first son of Ezugwuja, has stood as father to him and asks that this be recorded; that relationship is entered as a second, fostered edge so both are held. To be confirmed by the elders.",
+      "dataSource": "Given by Onah Chukwuemeka Henry, 2026"
+    }
+  ],
+
+  "unions": [],
+  "houses": [],
+
+  "children": [
+    {
+      "child": "chukwuemeka-henry-onah",
+      "father": "ezugwuja-onah",
+      "parentage": "biological"
+    },
+    {
+      "child": "chukwuemeka-henry-onah",
+      "father": "kevin-ezugwuja",
+      "parentage": "fostered"
+    }
+  ]
+}
