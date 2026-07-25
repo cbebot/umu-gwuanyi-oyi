@@ -18,7 +18,7 @@ Phase 1 — the data foundation. No product UI yet.
 | Area | State |
 |---|---|
 | Lineage data model (polygamous, mother-house aware) | 8 migrations, verified |
-| The recorded lineage, seeded | 264 people, 64 unions, 57 houses, 263 edges |
+| The recorded lineage, seeded | 264 people so far — a floor, not a total (see below) |
 | Relationship engine (`@uoy/kinship`) | 3 registers: plain, English, Igbo |
 | Row-Level Security | Default-deny, written as SQL, tested |
 | Import pipeline | JSON → validate → deterministic seed |
@@ -69,6 +69,18 @@ Western genealogy tools assume monogamous nuclear families. This one does not.
   parentage survive until the elders adjudicate.
 - **`audit_log`** — append-only. Update and delete are rewritten to do nothing, for
   everyone, including the table owner.
+
+### The counts are a floor, never a total
+
+**The seed is not the family.** It is the 2015 document as transcribed, and that document was
+already incomplete the day it was finished. Whole households are still to be entered, and many
+living members — including the developer — are not in it yet.
+
+So no count is ever hard-coded in the interface or in a test. The UI reads
+`apps/web/generated/lineage-stats.json` (written by `pnpm build:seed`) and words every figure as
+"recorded so far"; the schema tests compare the database against `data/lineage` rather than against
+a fixed number, so adding a household is never a failing build. Once members can register, the live
+figure comes from the database and the seed becomes the baseline.
 
 ### Two rules that are easy to get wrong
 
@@ -132,7 +144,7 @@ pnpm lint && pnpm typecheck
 ```
 
 `pnpm test` requires nothing but Node (69 tests). It runs the real migrations and the real
-264-person seed inside PGlite, so a contributor can prove the data foundation from a clean
+full seed inside PGlite, so a contributor can prove the data foundation from a clean
 clone. It covers the kinship engine, the import pipeline, the transcription's fidelity, and
 the full schema.
 

@@ -97,20 +97,42 @@ export default function AboutPage() {
 
       <Section title="Those who gave the record">
         <p>
-          The knowledge in this platform is not the developer&rsquo;s. It belongs to the elders and
-          family heads who carried it in memory and gave it to be written down. Their names belong
-          beside their knowledge.
+          The knowledge in this platform is not the developer&rsquo;s. It belongs to the men who
+          carried it and gave it to be written down. Their names belong beside their knowledge.
         </p>
-        <p
+        <ul
           style={{
-            padding: 'var(--space-4)',
-            border: 'var(--borderWidth-hairline) dashed var(--border-default)',
+            listStyle: 'none',
+            margin: 0,
+            padding: 'var(--space-5)',
+            display: 'grid',
+            gap: 'var(--space-3)',
+            background: 'var(--surface-memorial)',
+            borderInlineStart: 'var(--borderWidth-thick) solid var(--memorial-frame)',
             borderRadius: 'var(--radius-md)',
-            color: 'var(--ink-muted)',
           }}
         >
-          The names of the elders and family heads who supplied the 2015 record, and of whoever
-          compiled it, are to be entered here. They have deliberately not been guessed at.
+          {[
+            ['Mr. Onah Levi Anezi', 'Son of James Onah Nwa Aroke'],
+            ['Mr. Obinna Onah', 'Of the house of Onah Nwa Ezugwu Nwa Aroke'],
+          ].map(([name, note]) => (
+            <li key={name}>
+              <p
+                style={{
+                  fontFamily: 'var(--fontFamily-display)',
+                  fontSize: 'var(--fontSize-title-sm)',
+                  lineHeight: 'var(--lineHeight-name)',
+                }}
+              >
+                {name}
+              </p>
+              <p style={{ fontSize: 'var(--fontSize-small)', color: 'var(--ink-muted)' }}>{note}</p>
+            </li>
+          ))}
+        </ul>
+        <p>
+          The record was gathered from them and set down here so that it would not remain on paper
+          alone. Paper fades, and the memory it depends on goes with the people who hold it.
         </p>
       </Section>
 
@@ -134,9 +156,19 @@ export default function AboutPage() {
 
       <Section title="What is still missing">
         <p>
-          This record is not finished, and it is not meant to be. Names are missing, dates are
-          unknown, and for many people the record does not say whether they are living or late.
-          Those gaps are listed openly inside the platform so the family can close them.
+          <strong>This is not the whole family.</strong> What is here is the 2015 document as it was
+          written, and that document was already incomplete on the day it was finished. Whole
+          households are still to be entered. Many living members are not in it yet — the man who
+          built this platform is not in it yet.
+        </p>
+        <p>
+          Any number shown anywhere on this platform is what has been recorded so far. It is a
+          floor, never a total, and it should rise every time a member is added.
+        </p>
+        <p>
+          Names are missing, dates are unknown, and for many people the record does not say whether
+          they are living or late. Those gaps are listed openly inside the platform rather than
+          hidden, so the family can close them.
         </p>
         <p>
           If you know something that is not here — a name, a date, a mother&rsquo;s house, a story —

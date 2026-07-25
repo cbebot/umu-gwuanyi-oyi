@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { UliDivider } from './design/uli';
 import { SiteFooter } from './site-footer';
+import { describe } from './lineage-stats';
 
 export default function Home() {
   return (
@@ -50,8 +51,10 @@ export default function Home() {
             maxWidth: 'var(--container-prose)',
           }}
         >
-          The data foundation is in place — 264 people across ten generations, seeded from the 2015
-          family record. The tree, the ancestor walk and the member spaces are being built.
+          {describe()} — set down from the 2015 family record.{' '}
+          <strong style={{ color: 'var(--ink-secondary)' }}>The record is not complete.</strong>{' '}
+          Households are still to be entered and living members still to be added, and that number
+          should rise every time one is.
         </p>
         <p style={{ marginBlockStart: 'var(--space-8)' }}>
           <Link href="/about" style={{ color: 'var(--ink-accent)' }}>
