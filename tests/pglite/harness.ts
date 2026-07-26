@@ -41,6 +41,16 @@ const SUPABASE_SHIM = `
   -- auth" and RLS tests would pass for entirely the wrong reason.
   grant usage on schema auth to anon, authenticated;
   grant execute on function auth.uid() to anon, authenticated;
+
+  -- Supabase's auth.users, reduced to the columns this schema actually touches.
+  -- Migration 0012 hangs a trigger on it, so the table has to exist here or a
+  -- rebuild from zero fails on a migration the real database accepted.
+  create table if not exists auth.users (
+    id uuid primary key default gen_random_uuid(),
+    email text,
+    phone text,
+    created_at timestamptz not null default now()
+  );
 `;
 
 export interface TestDb {

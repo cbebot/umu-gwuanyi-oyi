@@ -1,5 +1,6 @@
 import '@uoy/tokens/src/tokens.css';
 import './app.css';
+import { SiteHeader } from './site-header';
 
 export const metadata = {
   title: 'Umu Gwuanyi Oyi',
@@ -25,7 +26,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <SiteHeader />
+        {children}
+      </body>
     </html>
   );
 }
