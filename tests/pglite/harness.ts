@@ -51,6 +51,37 @@ const SUPABASE_SHIM = `
     phone text,
     created_at timestamptz not null default now()
   );
+
+  -- ---------------------------------------------------------------------------
+  -- Supabase's DEFAULT PRIVILEGES. Do not remove these.
+  --
+  -- A hosted Supabase project carries, on schema public:
+  --
+  --   alter default privileges in schema public
+  --     grant all on tables to postgres, anon, authenticated, service_role;
+  --
+  -- (verified against the live project: the ACL on pg_default_acl reads
+  -- anon=arwdDxtm, authenticated=arwdDxtm — every one of insert, select,
+  -- update, delete, truncate, references and trigger.)
+  --
+  -- So on the real database EVERY table created in public is handed full CRUD
+  -- to anonymous and authenticated traffic the moment it exists, and a
+  -- migration must explicitly REVOKE to take it back. Plain Postgres does no
+  -- such thing.
+  --
+  -- Without this block the harness is more permissive-looking than production
+  -- in a way that hides bugs rather than causing them: a test asserting "this
+  -- table grants nothing to anon" passes here and is false in production. That
+  -- is exactly what happened to membership_claim in 0013 — the PGlite suite
+  -- went green while the live table carried six write grants it should never
+  -- have had.
+  --
+  -- The rule this encodes: a shim must reproduce what the real database GIVES
+  -- AWAY, not merely what it provides.
+  -- ---------------------------------------------------------------------------
+  alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
+  alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
+  alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
 `;
 
 export interface TestDb {

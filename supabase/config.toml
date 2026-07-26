@@ -223,15 +223,41 @@ otp_length = 6
 # Number of seconds before the email OTP expires (defaults to 1 hour).
 otp_expiry = 3600
 
-# Use a production-ready SMTP server
-# [auth.email.smtp]
-# enabled = true
-# host = "smtp.sendgrid.net"
-# port = 587
-# user = "apikey"
-# pass = "env(SENDGRID_API_KEY)"
-# admin_email = "admin@email.com"
-# sender_name = "Admin"
+# ---------------------------------------------------------------------------
+# Email delivery — Postmark, over SMTP.
+#
+# Postmark offers both an HTTP API and SMTP. SMTP is chosen deliberately: Auth
+# speaks it natively, so the templates, the rate limits and the retry behaviour
+# all remain Auth's own. An HTTP send would mean a second Edge Function to
+# write, deploy and keep alive, and every one of those is a thing that can be
+# down at the moment a member is trying to reach their family's record.
+#
+# Supabase's built-in email sender is capped at a handful of messages an hour
+# and is explicitly not for production — a kindred of 265 people would exhaust
+# it during a single family meeting.
+#
+# Postmark's SMTP username and password are both the Server API token. It is a
+# credential, so it is read from the environment; committing it here would put
+# the family's outbound mail in the hands of anyone who cloned the repository.
+#
+# sender_name is what appears in the member's inbox. It carries the diacritics —
+# unlike the SMS in supabase/functions/send-sms, email has no per-segment cost
+# and no GSM-7 alphabet to fall out of, so the kindred's name is spelled
+# correctly here.
+# ---------------------------------------------------------------------------
+[auth.email.smtp]
+enabled = true
+host = "smtp.postmarkapp.com"
+port = 587
+user = "env(POSTMARK_SERVER_TOKEN)"
+pass = "env(POSTMARK_SERVER_TOKEN)"
+# From-address. Read from the environment rather than written here because it
+# must be an address on a domain verified in Postmark under a DKIM record that
+# actually exists — Postmark refuses to send from anything else, and a plausible
+# looking address invented in a config file is a lie the repository would then
+# carry as fact.
+admin_email = "env(POSTMARK_SENDER_EMAIL)"
+sender_name = "Ụmụ Gwuanyi Oyi"
 
 # Uncomment to customize email template
 # [auth.email.template.invite]
@@ -245,14 +271,19 @@ otp_expiry = 3600
 # content_path = "./templates/password_changed_notification.html"
 
 [auth.sms]
-# Allow/disallow new user signups via SMS to your project.
-enable_signup = false
-# If enabled, users need to confirm their phone number before signing in.
+# Members of the kindred at home are reachable by phone and often not by email.
+# Turning this off would mean the record is open only to the diaspora, which is
+# the opposite of the point.
+enable_signup = true
+# A member proves control of the number by entering the code. Requiring a second
+# confirmation step after that proves nothing further and loses people.
 enable_confirmations = false
-# Template for sending OTP to users
-template = "Your code is {{ .Code }}"
+# Unused while the send_sms hook is enabled below — Infobip receives the fully
+# composed message from the hook, not this template. Kept accurate so that
+# switching the hook off does not silently start sending a stranger's wording.
+template = "Umu Gwuanyi Oyi: your code is {{ .Code }}. Nobody from the family will ever ask you for it."
 # Controls the minimum amount of time that must pass before sending another sms otp.
-max_frequency = "5s"
+max_frequency = "60s"
 
 # Use pre-defined map of phone number to OTP for testing.
 # [auth.sms.test_otp]
@@ -274,6 +305,25 @@ max_frequency = "5s"
 # [auth.hook.custom_access_token]
 # enabled = true
 # uri = "pg-functions://<database>/<schema>/<hook_name>"
+
+# ---------------------------------------------------------------------------
+# Send SMS Hook — Infobip.
+#
+# Supabase Auth ships providers for Twilio, MessageBird, Textlocal and Vonage.
+# Infobip is not among them, so delivery goes through this hook instead: Auth
+# generates and verifies the code, and supabase/functions/send-sms carries it to
+# the network. See that file for why the signature check and the plain-ASCII
+# message body are both load-bearing.
+#
+# `secrets` is the signing key Auth uses to sign the payload and the function
+# uses to verify it. It is a secret in the ordinary sense — anyone holding it can
+# make the function send messages on the kindred's account — so it is read from
+# the environment and never written here.
+# ---------------------------------------------------------------------------
+[auth.hook.send_sms]
+enabled = true
+uri = "https://euyuxrubftvwrzbtqkss.supabase.co/functions/v1/send-sms"
+secrets = "env(SEND_SMS_HOOK_SECRET)"
 
 # Configure one of the supported SMS providers: `twilio`, `twilio_verify`, `messagebird`, `textlocal`, `vonage`.
 [auth.sms.twilio]
