@@ -41,7 +41,12 @@ export default async function YouPage() {
   const elder = verified && ['elder', 'admin', 'developer'].includes(member?.role ?? '');
   const contact = user.phone ?? user.email ?? 'your account';
 
-  const steps: Array<{ done: boolean; title: string; detail: string }> = [
+  const steps: Array<{
+    done: boolean;
+    title: string;
+    detail: string;
+    action?: { href: string; label: string };
+  }> = [
     {
       done: true,
       title: 'You have signed in',
@@ -53,6 +58,7 @@ export default async function YouPage() {
       detail: linked
         ? `You are recorded as ${linked.display}, of the ${ordinal(linked.generation)} generation from Areji Amoke.`
         : 'Nobody in the record is attached to this account yet. Most members are already in the line — the next step is finding yourself in it rather than being added again.',
+      action: linked ? undefined : { href: '/claim', label: 'Find yourself in the record' },
     },
     {
       done: verified,
@@ -155,6 +161,28 @@ export default async function YouPage() {
                   <p style={{ marginBlockStart: 'var(--space-2)', color: 'var(--ink-secondary)' }}>
                     {step.detail}
                   </p>
+                  {step.action && (
+                    // The one step a member can act on themselves. Given a
+                    // button rather than a sentence with a link buried in it,
+                    // because this is the whole reason most people are here.
+                    <Link
+                      href={step.action.href}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        marginBlockStart: 'var(--space-4)',
+                        minHeight: 'var(--touch-target-elder)',
+                        paddingInline: 'var(--space-6)',
+                        background: 'var(--accent-default)',
+                        color: 'var(--ink-on-accent)',
+                        borderRadius: 'var(--radius-md)',
+                        textDecoration: 'none',
+                        fontSize: 'var(--fontSize-body-lg)',
+                      }}
+                    >
+                      {step.action.label}
+                    </Link>
+                  )}
                 </div>
               </li>
             );

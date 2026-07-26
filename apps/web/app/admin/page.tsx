@@ -423,7 +423,17 @@ function Locked({ signedIn }: { signedIn: boolean }) {
           Nothing is being hidden by the interface — the database itself does not return this
           record to an account without standing.
         </p>
-        <p style={{ marginBlockStart: 'var(--space-8)' }}>
+        <p
+          style={{
+            marginBlockStart: 'var(--space-8)',
+            display: 'flex',
+            gap: 'var(--space-6)',
+            flexWrap: 'wrap',
+          }}
+        >
+          <Link href="/admin/claims" style={{ color: 'var(--ink-accent)' }}>
+            Who says they are ours
+          </Link>
           <Link href="/tree" style={{ color: 'var(--ink-accent)' }}>
             Back to the family
           </Link>

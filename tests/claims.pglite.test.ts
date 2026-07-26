@@ -132,10 +132,11 @@ describe('finding yourself', () => {
     const m = await makeMember('member', false);
     await actAs(m);
     const rows = await db.query<Record<string, unknown>>(`select * from claim_search('onah')`);
-    expect(rows.length).toBeGreaterThan(0);
+    const first = rows[0];
+    expect(first).toBeDefined();
     // The projection IS the security boundary — assert its exact shape, so that
     // adding a column later has to break a test rather than leak quietly.
-    expect(Object.keys(rows[0]).sort()).toEqual(
+    expect(Object.keys(first ?? {}).sort()).toEqual(
       ['display_name', 'father_name', 'generation', 'person_id'].sort(),
     );
   });
